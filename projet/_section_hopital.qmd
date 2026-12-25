@@ -1,0 +1,19 @@
+
+## `r h`
+
+```{r}
+#| echo: false
+# les cas de cet hôpital, puis ceux de la semaine
+cas_h   <- filter(donnees, hopital == h)
+cas_sem <- filter(cas_h, semaine == derniere_sem)
+```
+
+`r accorder(nrow(cas_sem), "nouveau cas", "nouveaux cas")`
+cette semaine, sur `r nrow(cas_h)` depuis avril 2014.
+
+```{r}
+#| echo: false
+#| fig-width: 7
+#| fig-height: 2.8
+afficher(dessiner_courbe(cas_h))
+```

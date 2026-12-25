@@ -1,0 +1,53 @@
+# R/indicateurs.R : les chiffres, tableaux et figures communs
+
+# --- 1. Compter -----------------------------------------------
+n_cas   <- nrow(sem_courante)                          # (1)
+n_prec  <- sum(donnees$semaine == derniere_sem - 7)
+n_deces <- sum(donnees$issue == "Décès" &
+               donnees$date_issue >= derniere_sem,
+               na.rm = TRUE)
+
+# --- 2. Écrire les phrases ------------------------------------
+tendance  <- decrire_tendance(n_cas, n_prec)           # (2)
+cas_txt   <- accorder(n_cas, "nouveau cas", "nouveaux cas")
+deces_txt <- accorder(n_deces, "décès")
+# la semaine décrite, prête à lire
+semaine_txt <- paste("Semaine du", format(periode$debut, "%d/%m"),
+                     "au", format(periode$fin, "%d/%m/%Y"))
+# la même évolution, en chiffres : +15,8 %
+evol_txt  <- if (n_prec == 0) "sans objet" else        # (3)
+  scales::percent(n_cas / n_prec - 1, accuracy = 0.1,  # (4)
+                  decimal.mark = ",", suffix = " %",
+                  style_positive = "plus")             # (5)
+
+# --- 3. Préparer les tableaux ---------------------------------
+tab_hopital <- donnees |>                              # (1)
+  group_by(Hôpital = hopital) |>
+  summarise(
+    Cas   = n(),
+    Décès = sum(issue == "Décès", na.rm = TRUE),
+    `Issues connues` = sum(!is.na(issue)),
+    `Létalité (%)` = 100 * Décès / `Issues connues`
+  ) |>
+  arrange(desc(Cas))
+
+# --- 4. Dessiner la courbe épidémique -------------------------
+dessiner_courbe <- function(d) {                       # (2)
+  d |>
+    count(semaine) |>
+    # le texte de la bulle, pour la page web
+    mutate(bulle = paste0("Semaine du ",               # (3)
+                          format(semaine, "%d/%m/%Y"),
+                          "<br>", n, " cas")) |>
+    ggplot(aes(semaine, n, text = bulle)) +            # (4)
+    geom_col(width = 7, just = 0, fill = "#2C7FB8",
+             colour = "black", linewidth = 0.2) +
+    scale_x_date(date_labels = "%d/%m") +
+    # graduations entières : on ne compte pas des demi-cas (5)
+    scale_y_continuous(breaks = \(y) unique(floor(pretty(y))),
+                       expand = expansion(mult = c(0, 0.05))) +
+    labs(x = "Semaine de début des symptômes",
+         y = "Nombre de cas")
+}
+
+courbe <- dessiner_courbe(donnees)                     # (6)

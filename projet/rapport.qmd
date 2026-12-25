@@ -1,0 +1,139 @@
+---
+title: "Rapport hebdomadaire de surveillance"
+subtitle: "`r params$hopital`"
+format:
+  html:
+    theme: flatly
+    toc: true
+    number-sections: true
+    embed-resources: true
+    fig-format: svg
+  docx:
+    reference-doc: modele.docx
+    toc: true
+    number-sections: true
+    fig-dpi: 300
+  typst:
+    papersize: a4
+    citeproc: true
+    toc: true
+    number-sections: true
+fig-width: 6
+fig-asp: 0.618
+crossref:
+  tbl-title: "Tableau"
+  tbl-prefix: "Tableau"
+bibliography: references.bib
+csl: vancouver.csl
+params:
+  hopital: "Tous les hôpitaux"
+  date_rapport: ""
+---
+
+::: {.content-visible when-format="html"}
+![](logo.png){width=90 fig-align="right" fig-alt="Logo du service"}
+:::
+
+```{r}
+#| label: preparation
+#| include: false
+source(here::here("R", "preparation.R"))
+source(here::here("R", "indicateurs.R"))
+```
+
+**`r params$hopital`.** `r semaine_txt`.
+
+## Messages clés
+
+```{r}
+#| label: alerte
+#| output: asis
+seuil_alerte <- reglages$seuil_alerte
+ensemble     <- params$hopital == "Tous les hôpitaux"
+
+if (ensemble && n_cas > seuil_alerte) {
+  writeLines(c(
+    "::: {.callout-important}",
+    paste("## Alerte : seuil de", seuil_alerte,
+          "cas dépassé"),
+    paste(cas_txt, "et", deces_txt, "cette semaine."),
+    ":::"
+  ))
+}
+```
+
+- **`r cas_txt`** et **`r deces_txt`**.
+- Évolution des cas, d'une semaine à l'autre : `r tendance`.
+- Total depuis avril 2014 : `r nrow(donnees)` cas.
+
+## Situation par hôpital
+
+Le @tbl-hopital présente les cas par hôpital.
+
+```{r}
+#| label: tbl-hopital
+#| tbl-cap: "Cas, décès et létalité par hôpital"
+tableau(tab_hopital,
+        note = "Létalité : décès rapportés aux issues connues.")
+```
+
+## Évolution dans le temps
+
+::: {.panel-tabset}
+
+### Par semaine
+
+```{r}
+#| label: fig-courbe
+#| fig-cap: "Cas par semaine de début des symptômes"
+#| fig-alt: "Nombre de cas par semaine de début des symptômes"
+#| fig-asp: 0.5
+afficher(courbe)
+```
+
+### Par âge et par sexe
+
+```{r}
+#| label: fig-pyramide
+#| fig-cap: "Cas par classe d'âge et par sexe"
+#| fig-alt: "Cas par classe d'âge, hommes à gauche, femmes à droite"
+donnees |>
+  count(classe_age, sexe) |>
+  mutate(n_signe = if_else(sexe == "M", -n, n)) |>
+  ggplot(aes(n_signe, classe_age, fill = sexe)) +
+  geom_col(width = 0.9, colour = "black", linewidth = 0.3) +
+  geom_vline(xintercept = 0) +
+  scale_x_continuous(labels = abs) +
+  scale_fill_manual(values = c(F = "#2C7FB8", M = "#A6CEE3"),
+                    labels = c(F = "Femmes", M = "Hommes")) +
+  labs(x = "Nombre de cas", y = "Classe d'âge (années)",
+       fill = NULL)
+```
+
+:::
+
+## Description des malades
+
+Le @tbl-caracteristiques décrit les malades.
+
+```{r}
+#| label: tbl-caracteristiques
+#| tbl-cap: "Caractéristiques des cas"
+donnees |>
+  select(age, classe_age, sexe, issue) |>
+  tbl_summary(
+    statistic = all_categorical() ~ "{n} ({p} %)",
+    missing_text = "Non renseigné",
+    label = list(age ~ "Âge (années)",
+                 classe_age ~ "Classe d'âge",
+                 sexe ~ "Sexe", issue ~ "Issue")
+  ) |>
+  bold_labels() |>
+  tableau_resume()
+```
+
+{{< pagebreak >}}
+
+{{< include _methode.qmd >}}
+
+## Références

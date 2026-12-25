@@ -1,0 +1,67 @@
+# R/controles.R : les contrôles avant tout rendu
+library(pointblank)
+
+# --- 1. Contrôler le fichier de données -----------------------
+controler <- function(d) {
+  create_agent(d, label = "Données de surveillance",   # (1)
+               lang = "fr") |>
+    # les colonnes attendues sont là
+    col_exists(c("id_cas", "date_debut",               # (2)
+                 "date_hospitalisation", "date_issue",
+                 "issue", "age", "sexe", "hopital",
+                 "lon", "lat")) |>
+    # aucun malade compté deux fois
+    rows_distinct(columns = "id_cas") |>               # (3)
+    # âges possibles, cases vides acceptées
+    col_vals_between("age", 0, 110, na_pass = TRUE) |>  # (4)
+    # deux codes pour le sexe, ou une case vide
+    col_vals_in_set("sexe", c("F", "M", NA)) |>        # (5)
+    # l'hospitalisation suit le début des symptômes
+    col_vals_expr(expr(is.na(date_hospitalisation) |   # (6)
+                         is.na(date_debut) |
+                         date_hospitalisation >= date_debut)) |>
+    interrogate()                                      # (7)
+}
+
+# --- 2. Arrêter si les données sont fausses -------------------
+verifier_donnees <- function(date_rapport, d = NULL) {
+  # sans autre tableau, lire le fichier du projet (1)
+  if (is.null(d)) {
+    d <- read_csv(here("data", "surveillance.csv"),
+                  show_col_types = FALSE)
+  }
+  agent <- controler(d)                                # (2)
+  # garder le rapport de contrôle, réussi ou non (3)
+  export_report(agent, here("livraisons", "controle.html"),
+                quiet = TRUE)
+  if (!all_passed(agent)) {                            # (4)
+    stop("Données non conformes. Lire livraisons/controle.html")
+  }
+
+  # cases vides : le noter, sans arrêter (5)
+  journaliser("Sans date de début :", sum(is.na(d$date_debut)),
+              "- sans sexe :", sum(is.na(d$sexe)))
+
+  # semaine vide : les données ne sont sans doute pas arrivées (6)
+  reglages <- yaml::read_yaml(here("parametres.yml"))
+  periode  <- semaine_couverte(date_rapport,
+                               reglages$debut_semaine)
+  vide <- !any(between(d$date_debut, periode$debut,    # (7)
+                       periode$fin), na.rm = TRUE)
+  if (vide && !isTRUE(reglages$accepter_zero)) {       # (8)
+    stop("Aucun cas cette semaine : données à jour ?")
+  }
+  invisible(TRUE)                                      # (9)
+}
+
+# --- 3. Masquer les petits effectifs --------------------------
+masquer <- function(x, seuil = 5) {
+  if_else(x > 0 & x < seuil, paste("<", seuil), as.character(x))
+}
+
+# --- 4. Tenir le journal --------------------------------------
+journaliser <- function(...) {                         # (1)
+  ligne <- paste(format(Sys.time(), "%Y-%m-%d %H:%M"), ...)  # (2)
+  message(ligne)                                       # (3)
+  write(ligne, here("livraisons", "journal.txt"), append = TRUE)  # (4)
+}

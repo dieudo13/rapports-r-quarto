@@ -1,0 +1,13 @@
+project:
+  title: "Surveillance hebdomadaire"
+  output-dir: _sorties          # où ranger les documents produits
+
+# réglages communs à tous les documents
+lang: fr
+author: "Équipe de surveillance"
+date: today
+date-format: "D MMMM YYYY"
+execute:
+  echo: false
+  warning: false
+  message: false

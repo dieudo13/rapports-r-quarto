@@ -1,0 +1,4 @@
+## Méthode
+
+La létalité est le nombre de décès, divisé par le nombre
+d'issues connues. Les calculs ont été faits avec R [@r2026].

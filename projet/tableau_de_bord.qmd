@@ -1,0 +1,88 @@
+---
+title: "Surveillance : tableau de bord"
+format:
+  dashboard:                 # le format tableau de bord
+    theme: flatly
+    embed-resources: true    # un seul fichier à partager
+params:
+  hopital: "Tous les hôpitaux"   # ou le nom d'un hôpital
+  date_rapport: ""               # vide : R choisit la date
+---
+
+```{r}
+#| label: preparation
+#| include: false
+source(here::here("R", "preparation.R"))
+source(here::here("R", "indicateurs.R"))
+
+# compter les cas par hôpital et par carré d'environ un kilomètre
+partage <- sem_courante |>
+  count(Hôpital = hopital,
+        Longitude = round(lon, 2), Latitude = round(lat, 2),
+        name = "Cas", sort = TRUE) |>
+  crosstalk::SharedData$new()
+```
+
+## {.sidebar width="200px"}
+
+```{r}
+# nom interne, titre pour le lecteur, données, colonne
+crosstalk::filter_checkbox("hopital", "Hôpital",
+                           partage, ~Hôpital)
+```
+
+**`r params$hopital`.** `r semaine_txt`.
+
+Le filtre agit sur la carte et sur le tableau.
+
+## Column
+
+### Row {height=20%}
+
+```{r}
+#| content: valuebox
+#| title: "Cas de la semaine"
+list(icon = "clipboard-pulse", color = "primary", value = n_cas)
+```
+
+```{r}
+#| content: valuebox
+#| title: "Décès de la semaine"
+list(icon = "heart-pulse", color = "danger", value = n_deces)
+```
+
+```{r}
+#| content: valuebox
+#| title: "Évolution"
+list(icon = "graph-up", color = "secondary", value = evol_txt)
+```
+
+### Row {height=36%}
+
+```{r}
+#| title: "Courbe épidémique"
+afficher(courbe)
+```
+
+```{r}
+#| title: "Carte des cas de la semaine"
+leaflet::leaflet(partage) |>
+  # contours des quartiers, lus dans le projet
+  leaflet::addGeoJSON(
+    read_file(here("data", "freetown.geojson")),
+    color = "grey", weight = 1,
+    fillColor = "white", fillOpacity = 1) |>
+  # un cercle par carré, plus grand s'il y a plus de cas
+  leaflet::addCircleMarkers(~Longitude, ~Latitude,
+                            radius = ~4 + 2 * sqrt(Cas),
+                            stroke = FALSE,
+                            fillOpacity = 0.6,
+                            color = "#C0392B")
+```
+
+### Row {height=44%}
+
+```{r}
+#| title: "Cas par hôpital et par secteur"
+explorer(partage, lignes = 5)
+```
