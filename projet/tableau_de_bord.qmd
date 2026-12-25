@@ -16,7 +16,7 @@ source(here::here("R", "preparation.R"))
 source(here::here("R", "indicateurs.R"))
 
 # compter les cas par hôpital et par carré d'environ un kilomètre
-partage <- sem_courante |>
+cas_partages <- sem_courante |>
   count(Hôpital = hopital,
         Longitude = round(lon, 2), Latitude = round(lat, 2),
         name = "Cas", sort = TRUE) |>
@@ -28,7 +28,7 @@ partage <- sem_courante |>
 ```{r}
 # nom interne, titre pour le lecteur, données, colonne
 crosstalk::filter_checkbox("hopital", "Hôpital",
-                           partage, ~Hôpital)
+                           cas_partages, ~Hôpital)
 ```
 
 **`r params$hopital`.** `r semaine_txt`.
@@ -48,7 +48,9 @@ list(icon = "clipboard-pulse", color = "primary", value = n_cas)
 ```{r}
 #| content: valuebox
 #| title: "Décès de la semaine"
-list(icon = "heart-pulse", color = "danger", value = n_deces)
+list(icon = "heart-pulse", color = "danger",
+     # sans issue dans le fichier, le nombre est inconnu
+     value = if (sans_issue) "?" else n_deces)
 ```
 
 ```{r}
@@ -66,7 +68,7 @@ afficher(courbe)
 
 ```{r}
 #| title: "Carte des cas de la semaine"
-leaflet::leaflet(partage) |>
+leaflet::leaflet(cas_partages) |>
   # contours des quartiers, lus dans le projet
   leaflet::addGeoJSON(
     read_file(here("data", "freetown.geojson")),
@@ -83,6 +85,6 @@ leaflet::leaflet(partage) |>
 ### Row {height=44%}
 
 ```{r}
-#| title: "Cas par hôpital et par secteur"
-explorer(partage, lignes = 5)
+#| title: "Cas par hôpital et par carré"
+explorer(cas_partages, lignes = 5)
 ```

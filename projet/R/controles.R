@@ -12,18 +12,28 @@ controler <- function(d) {
                  "lon", "lat")) |>
     # aucun malade compté deux fois
     rows_distinct(columns = "id_cas") |>               # (3)
+    # une date de début plausible, jamais dans le futur
+    col_vals_between("date_debut", as.Date("2000-01-01"),  # (4)
+                     Sys.Date(), na_pass = TRUE) |>
     # âges possibles, cases vides acceptées
-    col_vals_between("age", 0, 110, na_pass = TRUE) |>  # (4)
+    col_vals_between("age", 0, 110, na_pass = TRUE) |>  # (5)
     # deux codes pour le sexe, ou une case vide
-    col_vals_in_set("sexe", c("F", "M", NA)) |>        # (5)
+    col_vals_in_set("sexe", c("F", "M", NA)) |>        # (6)
     # l'hospitalisation suit le début des symptômes
-    col_vals_expr(expr(is.na(date_hospitalisation) |   # (6)
+    col_vals_expr(expr(is.na(date_hospitalisation) |   # (7)
                          is.na(date_debut) |
                          date_hospitalisation >= date_debut)) |>
-    interrogate()                                      # (7)
+    interrogate()                                      # (8)
 }
 
-# --- 2. Arrêter si les données sont fausses -------------------
+# --- 2. Tenir le journal --------------------------------------
+journaliser <- function(...) {                         # (1)
+  ligne <- paste(format(Sys.time(), "%Y-%m-%d %H:%M"), ...)  # (2)
+  message(ligne)                                       # (3)
+  write(ligne, here("livraisons", "journal.txt"), append = TRUE)  # (4)
+}
+
+# --- 3. Arrêter si les données sont fausses -------------------
 verifier_donnees <- function(date_rapport, d = NULL) {
   # sans autre tableau, lire le fichier du projet (1)
   if (is.null(d)) {
@@ -51,17 +61,17 @@ verifier_donnees <- function(date_rapport, d = NULL) {
   if (vide && !isTRUE(reglages$accepter_zero)) {       # (8)
     stop("Aucun cas cette semaine : données à jour ?")
   }
-  invisible(TRUE)                                      # (9)
+
+  # export plus ancien que la fin de la semaine : il est incomplet (9)
+  export <- here("data", "export.xlsx")
+  if (is.null(reglages$date_simulee) && file.exists(export) &&
+      as.Date(file.mtime(export)) <= periode$fin) {
+    stop("export.xlsx date d'avant la fin de la semaine : le remplacer")
+  }
+  invisible(TRUE)                                      # (10)
 }
 
-# --- 3. Masquer les petits effectifs --------------------------
+# --- 4. Masquer les petits effectifs --------------------------
 masquer <- function(x, seuil = 5) {
   if_else(x > 0 & x < seuil, paste("<", seuil), as.character(x))
-}
-
-# --- 4. Tenir le journal --------------------------------------
-journaliser <- function(...) {                         # (1)
-  ligne <- paste(format(Sys.time(), "%Y-%m-%d %H:%M"), ...)  # (2)
-  message(ligne)                                       # (3)
-  write(ligne, here("livraisons", "journal.txt"), append = TRUE)  # (4)
 }

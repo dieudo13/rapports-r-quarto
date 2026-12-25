@@ -3,7 +3,8 @@ library(flextable)   # tableaux pour Word et PowerPoint
 
 # --- 1. Accorder un nom avec son nombre -----------------------
 accorder <- function(n, singulier, pluriel = singulier) {
-  if (n <= 1) paste(n, singulier) else paste(n, pluriel)
+  nombre <- format(n, big.mark = " ")   # 5829 devient 5 829
+  if (n <= 1) paste(nombre, singulier) else paste(nombre, pluriel)
 }
 
 # --- 2. Décrire une évolution en quelques mots ----------------
@@ -30,6 +31,8 @@ tableau <- function(x, note = NULL) {                  # (1)
     tab |>
       # nombres à virgule : une décimale, écrite à la française (5)
       fmt_number(where(is.double), decimals = 1, dec_mark = ",") |>
+      # case sans valeur : un tiret
+      sub_missing(missing_text = "–") |>
       # première colonne à gauche, même avec des nombres
       cols_align("left", columns = 1) |>               # (6)
       style_tableau()                                  # (7)
@@ -39,7 +42,8 @@ tableau <- function(x, note = NULL) {                  # (1)
 # le même tableau, dessiné pour Word et PowerPoint
 tableau_office <- function(x, note = NULL) {
   tab <- flextable(x) |>                               # (1)
-    colformat_double(digits = 1, decimal.mark = ",") |>  # (2)
+    colformat_double(digits = 1, decimal.mark = ",",   # (2)
+                     na_str = "–") |>
     align(j = 1, align = "left", part = "all")         # (3)
   if (!is.null(note)) tab <- add_footer_lines(tab, note)  # (4)
   tab <- poser_filets(tab)                             # (5)

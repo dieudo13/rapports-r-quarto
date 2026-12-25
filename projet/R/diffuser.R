@@ -1,5 +1,6 @@
 # R/diffuser.R : déposer les documents et écrire à l'équipe
-library(blastula)
+library(blastula)   # écrire et envoyer les courriels
+library(keyring)    # le coffre-fort des mots de passe
 
 # --- 1. Copier les documents sur le dossier partagé -----------
 deposer <- function(dossier, partage) {                # (1)
@@ -21,9 +22,11 @@ ecrire_courriel <- function(ind, cible) {              # (1)
       ind$semaine_txt, " :\n\n",
       "- **", ind$cas_txt, "** et **", ind$deces_txt, "** ;\n",  # (5)
       "- évolution des cas : ", ind$tendance, ".\n\n",
+      "Chiffres provisoires : des cas de la dernière semaine ",  # (6)
+      "restent à déclarer.\n\n",
       "Les documents sont dans le dossier partagé :\n\n",
       "`", cible, "`")),
-    footer = "Message automatique. Diffusion interne."  # (6)
+    footer = "Message automatique. Diffusion interne."  # (7)
   )
 }
 

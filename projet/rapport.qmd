@@ -64,7 +64,10 @@ if (ensemble && n_cas > seuil_alerte) {
 
 - **`r cas_txt`** et **`r deces_txt`**.
 - Évolution des cas, d'une semaine à l'autre : `r tendance`.
-- Total depuis avril 2014 : `r nrow(donnees)` cas.
+- Total depuis avril 2014 : `r accorder(nrow(donnees), "cas")`.
+
+Chiffres provisoires : des cas de la dernière semaine restent
+à déclarer.
 
 ## Situation par hôpital
 
@@ -79,6 +82,8 @@ tableau(tab_hopital,
 
 ## Évolution dans le temps
 
+La @fig-courbe montre les cas par semaine.
+
 ::: {.panel-tabset}
 
 ### Par semaine
@@ -87,6 +92,7 @@ tableau(tab_hopital,
 #| label: fig-courbe
 #| fig-cap: "Cas par semaine de début des symptômes"
 #| fig-alt: "Nombre de cas par semaine de début des symptômes"
+#| fig-align: center
 #| fig-asp: 0.5
 afficher(courbe)
 ```
@@ -123,12 +129,15 @@ donnees |>
   select(age, classe_age, sexe, issue) |>
   tbl_summary(
     statistic = all_categorical() ~ "{n} ({p} %)",
+    digits = all_categorical() ~ c(0, 1),
     missing_text = "Non renseigné",
     label = list(age ~ "Âge (années)",
                  classe_age ~ "Classe d'âge",
                  sexe ~ "Sexe", issue ~ "Issue")
   ) |>
   bold_labels() |>
+  modify_footnote_header("Médiane (Q1 – Q3) ; n (%)",
+                         columns = all_stat_cols()) |>
   tableau_resume()
 ```
 

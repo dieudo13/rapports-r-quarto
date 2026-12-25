@@ -45,7 +45,8 @@ afficher(courbe)
 ::::
 
 ::: {.notes}
-Rappeler que les derniers jours sont incomplets.
+- Rappeler que les derniers jours sont incomplets.
+- Annoncer le total : `r cas_txt` cette semaine.
 :::
 
 ## Cas par hôpital

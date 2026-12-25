@@ -42,6 +42,12 @@ style_tableau <- function(tableau) {                   # (3)
               locations = cells_body(rows = derniere))
 }
 
+# --- Word -----------------------------------------------------
+# un tableau numéroté doit être suivi d'un paragraphe vide
+knitr::knit_hooks$set(document = function(texte) {     # (11)
+  gsub("</w:tbl>", "</w:tbl><w:p/>", texte, fixed = TRUE)
+})
+
 # --- Figures --------------------------------------------------
 # fond blanc, axes noirs, aucun quadrillage
 theme_set(
