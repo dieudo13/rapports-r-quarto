@@ -1,0 +1,8 @@
+letalite <- function(deces, issues) {
+  # aucune issue connue : pas de division
+  if (issues == 0) return(NA)
+  100 * deces / issues
+}
+
+letalite(75, 130)
+letalite(0, 0)

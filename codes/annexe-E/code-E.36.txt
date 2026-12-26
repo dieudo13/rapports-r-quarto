@@ -1,0 +1,2 @@
+      "- total depuis avril : ", accorder(nrow(ind$donnees), "cas"),
+      ".\n\n",

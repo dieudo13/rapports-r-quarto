@@ -1,0 +1,6 @@
+# quatre âges, dont un manquant
+ages <- c(12, 45, NA, 30)
+# moyenne simple
+mean(ages)
+# moyenne sans la valeur manquante
+mean(ages, na.rm = TRUE)

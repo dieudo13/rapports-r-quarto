@@ -1,0 +1,2 @@
+# le nombre récent d'abord, puis le précédent
+decrire_tendance(150, 139, seuil = 0.10)

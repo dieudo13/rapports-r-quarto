@@ -1,0 +1,3 @@
+# lire le fichier, puis demander un réglage
+reglages <- yaml::read_yaml("parametres.yml")
+reglages$debut_semaine

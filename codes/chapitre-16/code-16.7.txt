@@ -1,0 +1,6 @@
+### Row {height=44%}
+
+```{r}
+#| title: "Cas par hôpital et par carré"
+explorer(cas_partages, lignes = 5)
+```

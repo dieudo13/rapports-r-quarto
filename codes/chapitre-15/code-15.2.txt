@@ -1,0 +1,21 @@
+# R/indicateurs.R : les chiffres, tableaux et figures communs
+
+# --- 1. Compter -----------------------------------------------
+n_cas   <- nrow(sem_courante)                          # (1)
+n_prec  <- sum(donnees$semaine == derniere_sem - 7)
+n_deces <- sum(donnees$issue == "Décès" &
+               donnees$date_issue >= derniere_sem,
+               na.rm = TRUE)
+
+# --- 2. Écrire les phrases ------------------------------------
+tendance  <- decrire_tendance(n_cas, n_prec)           # (2)
+cas_txt   <- accorder(n_cas, "nouveau cas", "nouveaux cas")
+# aucune issue dans le fichier : ne pas annoncer zéro décès (3)
+sans_issue <- all(is.na(donnees$issue))
+deces_txt  <- if (sans_issue) "décès non renseignés" else
+  accorder(n_deces, "décès")
+# la même évolution, en chiffres : +15,8 %
+evol_txt  <- if (n_prec == 0) "sans objet" else        # (4)
+  scales::percent(n_cas / n_prec - 1, accuracy = 0.1,  # (5)
+                  decimal.mark = ",", suffix = "\u00a0%",
+                  style_positive = "plus")             # (6)

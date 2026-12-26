@@ -1,0 +1,9 @@
+# --- Figures --------------------------------------------------
+# fond blanc, axes noirs, aucun quadrillage
+theme_set(
+  theme_classic(base_size = 12) +
+    theme(axis.line  = element_line(colour = "black",
+                                    linewidth = 0.5),
+          axis.ticks = element_line(colour = "black"),
+          axis.text  = element_text(colour = "black"))
+)

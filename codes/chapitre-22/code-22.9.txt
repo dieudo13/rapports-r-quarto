@@ -1,0 +1,2 @@
+source("R/controles.R")
+verifier_donnees(as.Date("2014-09-01"), d = faux)

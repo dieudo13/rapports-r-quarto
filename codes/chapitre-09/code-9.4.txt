@@ -1,0 +1,7 @@
+```{r}
+#| label: essai-place
+#| fig-width: 4         # le dessin
+#| fig-asp: 0.618
+#| out-width: "80%"     # la place sur la page
+courbe
+```

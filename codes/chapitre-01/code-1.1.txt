@@ -1,0 +1,9 @@
+# à faire une seule fois par ordinateur
+install.packages(c(
+  "tidyverse",    # préparer et dessiner les données
+  "here",         # retrouver les fichiers du projet
+  "gt",           # mettre un tableau en page
+  "gtsummary",    # décrire une population
+  "scales",       # mettre en forme les nombres
+  "rmarkdown"     # relier R à Quarto
+))

@@ -1,0 +1,12 @@
+---
+title: "Surveillance : tableau de bord"
+lang: fr
+format:
+  dashboard:                 # le format tableau de bord
+    theme: flatly
+    embed-resources: true    # un seul fichier à partager
+execute:
+  echo: false
+  warning: false
+  message: false
+---

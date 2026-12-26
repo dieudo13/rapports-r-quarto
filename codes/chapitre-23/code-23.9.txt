@@ -1,0 +1,6 @@
+source("R/produire_tout.R")
+source("R/controles.R")
+source("R/diffuser.R")
+reglages <- yaml::read_yaml("parametres.yml")
+
+diffuser(as.Date("2014-09-01"), reglages)

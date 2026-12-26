@@ -1,0 +1,4 @@
+format:
+  html:
+    theme: flatly      # le thème de la page
+    toc: true

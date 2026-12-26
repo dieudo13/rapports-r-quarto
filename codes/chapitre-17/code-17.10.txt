@@ -1,0 +1,2 @@
+semaine_txt <- paste0(semaine_txt, " (semaine ",
+                      isoweek(derniere_sem), ")")

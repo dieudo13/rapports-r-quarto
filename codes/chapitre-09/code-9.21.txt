@@ -1,0 +1,35 @@
+---
+# 1. La carte d'identité du rapport
+title: "Rapport hebdomadaire de surveillance"
+subtitle: "Semaine du 25 au 31 août 2014"
+author: "Équipe de surveillance"
+date: today
+date-format: "D MMMM YYYY"
+lang: fr
+
+# 2. Les formats à produire
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+    fig-format: svg          # nouveau : images nettes à l'écran
+  docx:
+    toc: true
+    number-sections: true
+    fig-dpi: 300             # nouveau : qualité d'impression
+
+# 3. Le comportement des blocs de code
+execute:
+  echo: false
+  warning: false
+  message: false
+
+# 4. Les figures et les tableaux
+fig-width: 6                 # 6 au lieu de 7
+fig-asp: 0.618               # remplace fig-height
+fig-align: center            # nouveau : figures au centre
+crossref:
+  tbl-title: "Tableau"
+  tbl-prefix: "Tableau"
+---

@@ -1,0 +1,9 @@
+# un tableau gtsummary, dans le bon format
+tableau_resume <- function(x) {
+  if (knitr::pandoc_to(c("docx", "pptx"))) {
+    as_flex_table(x) |> poser_filets() |>              # (1)
+      set_table_properties(layout = "autofit", width = 1)
+  } else {
+    style_tableau(as_gt(x))                            # (2)
+  }
+}

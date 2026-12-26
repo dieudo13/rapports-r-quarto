@@ -1,0 +1,7 @@
+```{r}
+#| content: valuebox
+#| title: "Cas de la semaine"
+# rouge au-dessus du seuil, vert sinon
+couleur <- if (n_cas > 100) "danger" else "success"
+list(icon = "clipboard-pulse", color = couleur, value = n_cas)
+```

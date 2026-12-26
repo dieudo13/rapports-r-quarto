@@ -1,0 +1,24 @@
+donnees |>
+  # choisir les colonnes à décrire
+  select(age, classe_age, sexe, issue) |>              # (1)
+  # calculer médianes, effectifs et pourcentages
+  tbl_summary(                                         # (2)
+    # une espace avant le signe %, à la française
+    statistic = all_categorical() ~ "{n} ({p} %)",     # (3)
+    # effectif entier, pourcentage à une décimale
+    digits = all_categorical() ~ c(0, 1),              # (4)
+    missing_text = "Non renseigné",                    # (5)
+    label = list(age ~ "Âge (années)",                 # (6)
+                 classe_age ~ "Classe d'âge",
+                 sexe ~ "Sexe",
+                 issue ~ "Issue")
+  ) |>
+  # mettre les noms des variables en gras
+  bold_labels() |>
+  # écrire la note du bas du tableau
+  modify_footnote_header(                              # (7)
+    "Médiane (Q1 – Q3) ; n (%)",
+    columns = all_stat_cols()) |>
+  # passer à gt, puis appliquer notre style
+  as_gt() |>                                           # (8)
+  style_tableau()

@@ -1,0 +1,22 @@
+::: {layout-ncol=2}
+
+```{r}
+#| label: tbl-ages
+#| tbl-cap: "Cas par classe d'âge"
+donnees |>
+  count(classe_age) |>
+  gt() |>
+  cols_label(classe_age = "Âge (années)", n = "Cas") |>
+  cols_align("left", columns = classe_age) |>
+  style_tableau()
+```
+
+```{r}
+#| label: fig-ages
+#| fig-cap: "Cas par classe d'âge"
+#| fig-width: 3
+#| fig-asp: 0.9
+par_age
+```
+
+:::

@@ -1,0 +1,13 @@
+tab_hopital |>
+  # créer le tableau
+  gt() |>                                              # (1)
+  # nommer la première colonne
+  cols_label(hopital = "Hôpital") |>                   # (2)
+  # une décimale, avec une virgule
+  fmt_number(`Létalité (%)`, decimals = 1,             # (3)
+             dec_mark = ",") |>
+  # expliquer le calcul sous le tableau
+  tab_source_note(                                     # (4)
+    "Létalité : décès rapportés aux issues connues.") |>
+  # trois filets, titres en gras
+  style_tableau()                                      # (5)

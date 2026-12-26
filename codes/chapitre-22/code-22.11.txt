@@ -1,0 +1,7 @@
+debut <- charger(as.Date("2014-05-12"))
+tab_public <- debut$tab_hopital |>
+  # masquer les cas et les décès
+  mutate(across(c(Cas, Décès), masquer)) |>
+  # retirer ce qui permettrait de retrouver les décès
+  select(-`Issues connues`, -`Létalité (%)`)
+tab_public

@@ -1,0 +1,3 @@
+# appeler la fonction avec de vraies valeurs
+accorder(161, "nouveau cas", "nouveaux cas")
+accorder(1, "guérison", "guérisons")

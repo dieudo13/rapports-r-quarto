@@ -1,0 +1,10 @@
+# dans importer.R, dans transmute() (1)
+date_notification = lire_date(`Date de notification`),
+# sans date de début, prendre la date de notification (2)
+date_debut = coalesce(lire_date(`Début des signes`),
+                      date_notification),
+
+# dans preparation.R, à la place de l'ancien filter() (3)
+filter(date_debut < debut_en_cours,
+       is.na(date_notification) |
+         date_notification <= date_rapport) |>

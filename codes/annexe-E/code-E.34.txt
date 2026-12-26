@@ -1,0 +1,3 @@
+debut$tab_hopital |>
+  mutate(across(c(Cas, Décès), \(x) masquer(x, seuil = 10))) |>
+  select(-`Issues connues`, -`Létalité (%)`)

@@ -1,0 +1,11 @@
+source("R/produire_tout.R")                            # (1)
+source("R/controles.R")
+
+d <- read_csv(here("data", "surveillance.csv"),        # (2)
+              show_col_types = FALSE)
+faux <- d |>
+  mutate(age  = replace(age, 10, 230),    # un âge impossible (3)
+         sexe = replace(sexe, 25, "H")) |> # un code inconnu (4)
+  bind_rows(slice(d, 5))                  # un cas en double (5)
+
+controler(faux)                                        # (6)

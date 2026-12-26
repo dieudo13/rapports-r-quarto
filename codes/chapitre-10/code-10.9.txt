@@ -1,0 +1,8 @@
+# choisir le mot selon l'évolution des cas
+if (abs(evol) < 0.05) {                                # (1)
+  "une situation stable"
+} else if (evol > 0) {                                 # (2)
+  "une hausse"
+} else {                                               # (3)
+  "une baisse"
+}

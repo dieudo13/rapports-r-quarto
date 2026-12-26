@@ -1,0 +1,6 @@
+# le troisième âge est inconnu
+ages <- c(12, 45, NA, 30)
+# compter les valeurs manquantes
+sum(is.na(ages))
+# moyenne sans la valeur manquante
+mean(ages, na.rm = TRUE)

@@ -1,0 +1,9 @@
+```{r}
+#| label: fig-pyramide
+#| fig-cap: "Cas par classe d'âge et par sexe"
+#| fig-alt: "Cas par classe d'âge, hommes à gauche, femmes à droite"
+# placer ici les données de la pyramide, puis le dessin
+```
+
+Cas de sexe inconnu, absents de la pyramide :
+`r sum(is.na(donnees$sexe))`.

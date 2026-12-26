@@ -1,0 +1,4 @@
+# parametres.yml : les réglages de l'équipe, remplis une fois
+debut_semaine: lundi         # premier jour de la semaine
+date_simulee: 2014-09-01     # pour s'entraîner ; à effacer ensuite
+seuil_alerte: 100            # nombre de cas par semaine

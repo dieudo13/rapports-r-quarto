@@ -1,0 +1,2 @@
+- Évolution : `r tendance`
+- `r cas_txt` cette semaine

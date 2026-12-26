@@ -1,0 +1,4 @@
+::: {.callout-note}
+## Comment se calcule la létalité ?
+Nombre de décès, divisé par le nombre d'issues connues.
+:::

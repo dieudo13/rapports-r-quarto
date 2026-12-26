@@ -1,0 +1,2 @@
+# erreur volontaire : le mot est absent
+accorder(12)

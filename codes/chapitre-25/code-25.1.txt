@@ -1,0 +1,26 @@
+surveillance/
+├── surveillance.Rproj
+├── _quarto.yml            réglages communs
+├── parametres.yml         réglages de l'équipe
+├── run_all.R              le départ du lundi
+├── _targets.R             facultatif (chapitre 21)
+├── rapport.qmd            les documents
+├── presentation.qmd
+├── tableau_de_bord.qmd
+├── synthese.qmd
+├── _methode.qmd           les morceaux partagés
+├── _section_hopital.qmd
+├── _essais.qmd            votre cahier d'essai
+├── R/                     les scripts
+│   ├── preparation.R, indicateurs.R, fonctions.R, styles.R
+│   ├── produire_tout.R, controles.R, diffuser.R, lancer.R
+│   ├── importer.R         à écrire dans ce chapitre
+│   └── planifier.R, rejouer.R, tous_les_hopitaux.R
+├── data/                  export.xlsx, surveillance.csv,
+│                          freetown.geojson
+├── modele.docx, modele.pptx, logo.png
+├── references.bib, vancouver.csl
+├── renv.lock, renv/       les versions des packages
+├── _sorties/              l'atelier de Quarto
+├── livraisons/            un dossier par semaine, le journal
+└── partage/               les copies d'entraînement

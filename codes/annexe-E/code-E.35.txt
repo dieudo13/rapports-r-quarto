@@ -1,0 +1,5 @@
+    # les cinq noms du fichier, ou une case vide
+    col_vals_in_set("hopital", c(
+      "Connaught Hospital", "Military Hospital",
+      "Princess Christian Maternity Hospital (PCMH)",
+      "Rokupa Hospital", "other", NA)) |>

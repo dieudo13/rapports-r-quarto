@@ -1,0 +1,17 @@
+```{r}
+#| label: alerte
+#| echo: false
+#| output: asis
+# seuil fixé par l'équipe, en nombre de cas par semaine
+seuil_alerte <- 100
+
+if (n_cas > seuil_alerte) {                            # (1)
+  writeLines(c(                                        # (2)
+    "::: {.callout-important}",
+    paste("## Alerte : seuil de", seuil_alerte,
+          "cas dépassé"),
+    paste(cas_txt, "cette semaine."),
+    ":::"                                              # (3)
+  ))
+}
+```

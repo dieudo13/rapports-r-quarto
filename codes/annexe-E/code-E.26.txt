@@ -1,0 +1,3 @@
+# cas de la semaine d'avant, puis phrase sur la tendance
+n_avant <- sum(cas_h$semaine == derniere_sem - 7)
+phrase  <- decrire_tendance(nrow(cas_sem), n_avant)

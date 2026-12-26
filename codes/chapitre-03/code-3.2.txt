@@ -1,0 +1,32 @@
+---
+# 1. La carte d'identité du rapport
+title: "Rapport hebdomadaire de surveillance"
+subtitle: "Semaine du 25 au 31 août 2014"
+author: "Équipe de surveillance"
+date: today                  # la date du jour du rendu
+date-format: "D MMMM YYYY"   # par exemple 1 septembre 2026
+lang: fr                     # mots automatiques en français
+
+# 2. Les formats à produire
+format:
+  html:
+    toc: true                # table des matières
+    number-sections: true    # sections numérotées
+    embed-resources: true    # un seul fichier à envoyer
+  docx:
+    toc: true
+    number-sections: true
+
+# 3. Le comportement des blocs de code
+execute:
+  echo: false                # cacher le code
+  warning: false             # cacher les avertissements
+  message: false             # cacher les messages
+
+# 4. Les figures et les tableaux
+fig-width: 7                 # largeur en pouces
+fig-height: 4                # hauteur en pouces
+crossref:
+  tbl-title: "Tableau"       # légende : Tableau 1
+  tbl-prefix: "Tableau"      # renvoi : Tableau 1
+---

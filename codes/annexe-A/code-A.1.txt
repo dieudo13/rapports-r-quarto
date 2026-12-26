@@ -1,0 +1,2 @@
+# part des femmes parmi les cas, en pourcentage
+472 / 944 * 100

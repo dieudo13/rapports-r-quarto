@@ -1,0 +1,16 @@
+::: {.landscape}
+
+```{r}
+#| label: tbl-croise
+#| tbl-cap: "Cas par hôpital et par classe d'âge"
+donnees |>
+  count(hopital, classe_age) |>
+  # une colonne par classe d'âge
+  pivot_wider(names_from = classe_age,
+              values_from = n, values_fill = 0) |>
+  gt() |>
+  cols_label(hopital = "Hôpital") |>
+  style_tableau()
+```
+
+:::

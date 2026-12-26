@@ -1,0 +1,6 @@
+format:
+  html:
+    fig-format: svg      # net même agrandi
+  docx:
+    fig-format: png
+    fig-dpi: 300         # qualité d'impression

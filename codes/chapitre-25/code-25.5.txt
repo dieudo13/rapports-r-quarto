@@ -1,0 +1,16 @@
+avant <- readxl::read_excel(here("data", "export.xlsx"),
+                            guess_max = 1048576)
+apres <- read_csv(here("data", "surveillance.csv"))
+
+# les codes de votre export, puis leur traduction
+count(avant, Sortie)                                   # (1)
+count(apres, issue)
+count(avant, Sexe)
+count(apres, sexe)
+# un hôpital écrit de deux façons apparaît deux fois
+count(apres, hopital, sort = TRUE)                     # (2)
+# dates devenues vides pendant la traduction
+sum(is.na(apres$date_debut))                           # (3)
+sum(is.na(avant$`Début des signes`))
+# première et dernière date : sont-elles plausibles ?
+range(apres$date_debut, na.rm = TRUE)                  # (4)

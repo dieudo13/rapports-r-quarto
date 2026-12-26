@@ -1,0 +1,8 @@
+```{r}
+#| label: fig-marge
+#| fig-cap: "Cas par sexe"
+#| column: margin
+#| fig-width: 3
+#| fig-asp: 1
+par_sexe
+```

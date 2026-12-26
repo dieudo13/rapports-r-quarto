@@ -1,0 +1,2 @@
+# R/controles.R : les contrôles avant tout rendu
+library(pointblank)

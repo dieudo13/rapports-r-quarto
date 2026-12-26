@@ -1,0 +1,3 @@
+# la semaine décrite, prête à lire
+semaine_txt <- paste("Semaine du", format(periode$debut, "%d/%m"),
+                     "au", format(periode$fin, "%d/%m/%Y"))

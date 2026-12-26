@@ -1,0 +1,14 @@
+library(here)
+
+# quatre lundis, de semaine en semaine
+lundis <- seq(as.Date("2014-09-01"), by = "week",
+              length.out = 4)
+
+for (jour in as.character(lundis)) {
+  quarto::quarto_render(
+    here("rapport.qmd"),
+    output_format  = "docx",
+    output_file    = paste0("rapport_", jour, ".docx"),
+    execute_params = list(date_rapport = jour)
+  )
+}

@@ -1,0 +1,12 @@
+```{r}
+#| label: fig-age-sexe
+#| fig-cap: "Cas selon l'âge et selon le sexe"
+#| fig-subcap:
+#|   - "Par classe d'âge"
+#|   - "Par sexe"
+#| layout-ncol: 2
+#| fig-width: 3
+#| fig-asp: 0.75
+par_age
+par_sexe
+```

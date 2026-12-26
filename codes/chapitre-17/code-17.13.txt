@@ -1,0 +1,2 @@
+# à faire une seule fois par ordinateur
+install.packages("quarto")

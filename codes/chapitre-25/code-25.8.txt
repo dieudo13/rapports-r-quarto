@@ -1,0 +1,2 @@
+lundis <- seq(as.Date("2026-10-12"), by = "week",      # (1)
+              length.out = 4)                          # (2)

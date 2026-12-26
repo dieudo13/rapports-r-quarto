@@ -1,0 +1,6 @@
+# Hôpitaux
+
+```{r}
+#| title: "Cas, décès et létalité par hôpital"
+tableau(tab_hopital)
+```

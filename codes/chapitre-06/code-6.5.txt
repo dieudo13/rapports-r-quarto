@@ -1,0 +1,2 @@
+# même calcul, avec le jeudi 4 septembre
+floor_date(as.Date("2014-09-04"), "week", week_start = 1)

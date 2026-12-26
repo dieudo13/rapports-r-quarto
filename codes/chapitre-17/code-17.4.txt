@@ -1,0 +1,17 @@
+# --- 6. Calculer les dates du rapport -------------------------
+# date demandée, sinon date d'entraînement, sinon aujourd'hui
+date_du_rapport <- function(demandee, simulee = NULL) {  # (1)
+  if (nzchar(demandee)) return(as.Date(demandee))      # (2)
+  if (!is.null(simulee)) return(as.Date(simulee))      # (3)
+  Sys.Date()                                           # (4)
+}
+
+# dernière semaine complète avant la date du rapport
+semaine_couverte <- function(date, debut_semaine = "lundi") {  # (5)
+  jours <- c("lundi", "mardi", "mercredi", "jeudi",
+             "vendredi", "samedi", "dimanche")
+  numero <- match(debut_semaine, jours)                # (6)
+  limite <- floor_date(date, "week", week_start = numero)  # (7)
+  list(debut = limite - 7, fin = limite - 1,           # (8)
+       limite = limite, numero = numero)
+}

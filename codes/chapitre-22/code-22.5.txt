@@ -1,0 +1,6 @@
+# --- 2. Tenir le journal --------------------------------------
+journaliser <- function(...) {                         # (1)
+  ligne <- paste(format(Sys.time(), "%Y-%m-%d %H:%M"), ...)  # (2)
+  message(ligne)                                       # (3)
+  write(ligne, here("livraisons", "journal.txt"), append = TRUE)  # (4)
+}

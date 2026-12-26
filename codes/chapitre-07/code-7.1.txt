@@ -1,0 +1,5 @@
+donnees |>
+  # former un groupe par hôpital
+  group_by(hopital) |>
+  # compter les cas de chaque groupe
+  summarise(Cas = n())

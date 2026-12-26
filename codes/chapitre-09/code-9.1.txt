@@ -1,0 +1,46 @@
+---
+title: "Essais d'affichage"
+lang: fr
+format: html
+execute:
+  echo: false        # exécution : cacher le code
+crossref:
+  tbl-title: "Tableau"
+  tbl-prefix: "Tableau"
+---
+
+```{r}
+#| label: preparation
+#| include: false
+# charger les données et le style
+source(here::here("R", "preparation.R"))               # (1)
+
+# réglage commun : barres posées sur l'axe
+axe_y <- scale_y_continuous(                           # (2)
+  expand = expansion(mult = c(0, 0.05)))
+
+# graphique 1 : cas par semaine
+courbe <- donnees |>                                   # (3)
+  count(semaine) |>
+  ggplot(aes(semaine, n)) +
+  geom_col(width = 7, just = 0, fill = "#2C7FB8",
+           colour = "black", linewidth = 0.2) +
+  axe_y +                                              # (4)
+  labs(x = "Semaine de début", y = "Nombre de cas")
+
+# graphique 2 : cas par classe d'âge
+par_age <- donnees |>                                  # (5)
+  count(classe_age) |>
+  ggplot(aes(classe_age, n)) +
+  geom_col(width = 0.8, fill = "#2C7FB8") +
+  axe_y +
+  labs(x = "Classe d'âge (années)", y = "Nombre de cas")
+
+# graphique 3 : cas par sexe
+par_sexe <- donnees |>                                 # (6)
+  count(sexe) |>
+  ggplot(aes(sexe, n)) +
+  geom_col(width = 0.6, fill = "#2C7FB8") +
+  axe_y +
+  labs(x = "Sexe", y = "Nombre de cas")
+```

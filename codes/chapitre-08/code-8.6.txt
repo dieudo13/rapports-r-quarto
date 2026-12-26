@@ -1,0 +1,7 @@
+pyramide_donnees <- donnees |>
+  # compter les cas par classe d'âge et par sexe
+  count(classe_age, sexe) |>
+  # hommes à gauche : leur nombre devient négatif
+  mutate(n_signe = if_else(sexe == "M", -n, n))
+# afficher le résultat
+pyramide_donnees

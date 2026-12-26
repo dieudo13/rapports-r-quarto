@@ -1,0 +1,3 @@
+# à faire une seule fois par ordinateur
+install.packages("tinytex")       # (1)
+tinytex::install_tinytex()        # (2)

@@ -1,0 +1,8 @@
+@article{diallo2026,
+  title = {Titre de l'article},
+  author = {Diallo, Awa and Kaboré, Paul},
+  journal = {Nom de la revue},
+  year = {2026},
+  volume = {12},
+  pages = {34--41},
+}

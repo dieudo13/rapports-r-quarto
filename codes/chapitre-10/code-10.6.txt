@@ -1,0 +1,3 @@
+# écrire 0.158 sous la forme 15,8 %
+scales::percent(evol, accuracy = 0.1,                  # (1)
+                decimal.mark = ",", suffix = " %")     # (2)

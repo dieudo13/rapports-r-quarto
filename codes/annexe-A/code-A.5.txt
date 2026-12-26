@@ -1,0 +1,9 @@
+# trois malades, deux variables
+malades <- data.frame(
+  sexe = c("F", "M", "F"),
+  age  = c(12, 45, 30)
+)
+# afficher le tableau entier
+malades
+# afficher la seule colonne des âges
+malades$age

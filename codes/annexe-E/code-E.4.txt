@@ -1,0 +1,3 @@
+::: {.callout-note}
+Les chiffres de la dernière semaine sont provisoires.
+:::

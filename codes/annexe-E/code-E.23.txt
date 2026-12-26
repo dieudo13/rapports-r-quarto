@@ -1,0 +1,1 @@
+quarto render rapport.qmd --to docx -P hopital:"Rokupa Hospital" -P date_rapport:2015-01-05

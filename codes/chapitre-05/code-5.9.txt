@@ -1,0 +1,5 @@
+```{r}
+#| error: true
+# erreur volontaire : un texte n'a pas de logarithme
+log("douze")
+```

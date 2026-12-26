@@ -1,0 +1,15 @@
+## Évolution dans le temps
+
+La @fig-courbe montre les cas par semaine.
+
+::: {.panel-tabset}
+
+### Par semaine
+
+(déplacer ici le bloc fig-courbe)
+
+### Par âge et par sexe
+
+(déplacer ici le bloc fig-pyramide)
+
+:::

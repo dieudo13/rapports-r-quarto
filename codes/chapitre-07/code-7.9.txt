@@ -1,0 +1,5 @@
+```{r}
+#| label: tbl-caracteristiques
+#| tbl-cap: "Caractéristiques des cas"
+# placer ici tout le code « Décrire les malades »
+```

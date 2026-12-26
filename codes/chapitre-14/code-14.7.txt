@@ -1,0 +1,3 @@
+# enregistrer la courbe : largeur et hauteur en pouces
+ggsave(here("courbe.png"), courbe,
+       width = 8, height = 4, dpi = 300)

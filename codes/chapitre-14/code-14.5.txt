@@ -1,0 +1,17 @@
+# --- 5. Afficher un tableau que l'on peut fouiller ------------
+explorer <- function(x, lignes = 6) {                  # (1)
+  if (!knitr::is_html_output()) return(tableau(x))     # (2)
+  reactable::reactable(                                # (3)
+    x,
+    searchable = TRUE,          # case de recherche (4)
+    striped = TRUE,             # une ligne sur deux grisée
+    compact = TRUE,
+    defaultPageSize = lignes,   # lignes par page
+    language = reactable::reactableLang(               # (5)
+      searchPlaceholder = "Rechercher",
+      noData = "Aucune ligne trouvée",
+      pageInfo = "{rowStart} à {rowEnd} sur {rows} lignes",
+      pagePrevious = "Précédent", pageNext = "Suivant"
+    )
+  )
+}

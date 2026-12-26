@@ -1,0 +1,18 @@
+# le même tableau, dessiné pour Word et PowerPoint
+tableau_office <- function(x, note = NULL) {
+  tab <- flextable(x) |>                               # (1)
+    colformat_double(digits = 1, decimal.mark = ",",   # (2)
+                     na_str = "–") |>
+    align(j = 1, align = "left", part = "all")         # (3)
+  if (!is.null(note)) tab <- add_footer_lines(tab, note)  # (4)
+  tab <- poser_filets(tab)                             # (5)
+  if (knitr::pandoc_to("pptx")) {                      # (6)
+    # diapositive : grands caractères, colonnes ajustées au texte
+    tab |> fontsize(size = 14, part = "all") |>
+      padding(padding.top = 3, padding.bottom = 3, part = "all") |>
+      autofit(add_w = 0.2) |> fit_to_width(9)          # (7)
+  } else {
+    # Word : toute la largeur de la page
+    set_table_properties(tab, layout = "autofit", width = 1)  # (8)
+  }
+}

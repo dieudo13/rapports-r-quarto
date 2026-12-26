@@ -1,0 +1,5 @@
+# compter les décès datés de la semaine décrite
+n_deces <- sum(donnees$issue == "Décès" &
+               donnees$date_issue >= derniere_sem,
+               na.rm = TRUE)
+n_deces

@@ -1,0 +1,3 @@
+# écart entre les deux semaines, divisé par la plus ancienne
+evol <- (n_cas - n_prec) / n_prec
+evol

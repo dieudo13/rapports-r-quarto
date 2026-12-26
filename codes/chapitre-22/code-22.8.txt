@@ -1,0 +1,1 @@
+accepter_zero: false         # true : une semaine sans cas est normale

@@ -1,0 +1,5 @@
+retenus |>
+  # donner un nom aux hôpitaux manquants
+  mutate(hopital = replace_na(hopital, "Non renseigné")) |>
+  # compter les cas de chaque hôpital
+  count(hopital)

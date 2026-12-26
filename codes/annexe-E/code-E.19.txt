@@ -1,0 +1,11 @@
+## Les malades par âge
+
+:::: {.columns}
+::: {.column width="60%"}
+(placer ici le bloc de la pyramide)
+:::
+::: {.column width="40%"}
+- Les 15-29 ans sont les plus nombreux
+- Autant de femmes que d'hommes : 472
+:::
+::::

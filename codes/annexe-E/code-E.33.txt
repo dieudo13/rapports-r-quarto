@@ -1,0 +1,5 @@
+create_agent(d, lang = "fr") |>
+  # l'issue suit le début des symptômes
+  col_vals_expr(expr(is.na(date_issue) |
+                       date_issue >= date_debut)) |>
+  interrogate()

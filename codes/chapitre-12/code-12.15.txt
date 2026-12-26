@@ -1,0 +1,15 @@
+```{r}
+#| label: indicateurs
+#| include: false
+# 1. compter : semaine décrite, semaine d'avant, décès
+n_cas   <- nrow(sem_courante)
+n_prec  <- sum(donnees$semaine == derniere_sem - 7)
+n_deces <- sum(donnees$issue == "Décès" &
+               donnees$date_issue >= derniere_sem,
+               na.rm = TRUE)
+
+# 2. écrire les phrases avec nos fonctions
+tendance  <- decrire_tendance(n_cas, n_prec)
+cas_txt   <- accorder(n_cas, "nouveau cas", "nouveaux cas")
+deces_txt <- accorder(n_deces, "décès")
+```

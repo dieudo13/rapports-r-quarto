@@ -1,0 +1,7 @@
+::: {.content-visible when-format="html"}
+Cliquez sur un onglet pour changer de graphique.
+:::
+
+::: {.content-hidden when-format="html"}
+Les deux graphiques se suivent.
+:::

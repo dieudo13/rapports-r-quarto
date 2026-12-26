@@ -1,0 +1,33 @@
+# --- 3. Préparer les tableaux ---------------------------------
+tab_hopital <- donnees |>                              # (1)
+  group_by(Hôpital = hopital) |>
+  summarise(
+    Cas   = n(),
+    Décès = sum(issue == "Décès", na.rm = TRUE),
+    `Issues connues` = sum(!is.na(issue)),
+    # sans issue connue, pas de division (2)
+    `Létalité (%)` = if_else(`Issues connues` > 0,
+                             100 * Décès / `Issues connues`, NA)
+  ) |>
+  arrange(desc(Cas))
+
+# --- 4. Dessiner la courbe épidémique -------------------------
+dessiner_courbe <- function(d) {                       # (3)
+  d |>
+    count(semaine) |>
+    # le texte de la bulle, pour la page web
+    mutate(bulle = paste0("Semaine du ",               # (4)
+                          format(semaine, "%d/%m/%Y"),
+                          "<br>", n, " cas")) |>
+    ggplot(aes(semaine, n, text = bulle)) +            # (5)
+    geom_col(width = 7, just = 0, fill = "#2C7FB8",
+             colour = "black", linewidth = 0.2) +
+    scale_x_date(date_labels = "%d/%m") +
+    # graduations entières : on ne compte pas des demi-cas (6)
+    scale_y_continuous(breaks = \(y) unique(floor(pretty(y))),
+                       expand = expansion(mult = c(0, 0.05))) +
+    labs(x = "Semaine de début des symptômes",
+         y = "Nombre de cas")
+}
+
+courbe <- dessiner_courbe(donnees)                     # (7)

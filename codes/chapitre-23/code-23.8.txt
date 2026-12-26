@@ -1,0 +1,7 @@
+# --- 5. Prévenir le responsable en cas d'échec ----------------
+prevenir <- function(message, reglages) {
+  courriel <- compose_email(body = blastula::md(paste0(
+    "Le rapport n'est pas parti.\n\n", message)))
+  envoyer(courriel, "ÉCHEC du rapport de surveillance",
+          reglages$responsable, reglages)
+}

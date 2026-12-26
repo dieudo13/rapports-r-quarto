@@ -1,0 +1,4 @@
+# le jour où le rapport est produit
+date_rapport <- as.Date("2014-09-01")
+# reculer jusqu'au lundi (1 = lundi)
+floor_date(date_rapport, "week", week_start = 1)

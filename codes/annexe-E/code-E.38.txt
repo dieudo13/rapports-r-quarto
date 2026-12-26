@@ -1,0 +1,4 @@
+    depart <- Sys.time()
+    bilan  <- produire_tout(date_rapport)
+    duree  <- difftime(Sys.time(), depart, units = "mins")
+    journaliser("Durée :", round(as.numeric(duree), 1), "minutes")

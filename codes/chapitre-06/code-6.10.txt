@@ -1,0 +1,6 @@
+# ranger chaque âge dans une classe
+cut(age,
+    c(0, 5, 15, 30, 45, 60, Inf),                      # (1)
+    right = FALSE,                                     # (2)
+    labels = c("0-4", "5-14", "15-29",                 # (3)
+               "30-44", "45-59", "60+"))

@@ -1,0 +1,2 @@
+# une seule fois par projet
+usethis::use_git_ignore(c("livraisons/", "partage/"))

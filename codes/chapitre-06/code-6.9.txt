@@ -1,0 +1,6 @@
+retenus |>
+  # lundi de la semaine de début des symptômes
+  mutate(semaine = floor_date(date_debut, "week",
+                              week_start = 1)) |>
+  # compter les cas de chaque semaine
+  count(semaine)

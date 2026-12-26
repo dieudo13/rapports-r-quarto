@@ -1,0 +1,4 @@
+seuil_alerte <- reglages$seuil_alerte                  # (1)
+ensemble     <- params$hopital == "Tous les hôpitaux"  # (2)
+
+if (ensemble && n_cas > seuil_alerte) {                # (3)

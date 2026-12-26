@@ -1,0 +1,22 @@
+### Row {height=36%}
+
+```{r}
+#| title: "Courbe épidémique"
+afficher(courbe)
+```
+
+```{r}
+#| title: "Carte des cas de la semaine"
+leaflet::leaflet(cas_partages) |>                      # (1)
+  # contours des quartiers, lus dans le projet
+  leaflet::addGeoJSON(                                 # (2)
+    read_file(here("data", "freetown.geojson")),
+    color = "grey", weight = 1,
+    fillColor = "white", fillOpacity = 1) |>
+  # un cercle par carré, plus grand s'il y a plus de cas
+  leaflet::addCircleMarkers(~Longitude, ~Latitude,     # (3)
+                            radius = ~4 + 2 * sqrt(Cas),
+                            stroke = FALSE,
+                            fillOpacity = 0.6,
+                            color = "#C0392B")
+```

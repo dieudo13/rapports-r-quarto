@@ -1,0 +1,2 @@
+La @fig-duo réunit deux graphiques. La hausse est visible
+sur la @fig-duo-1, et les classes d'âge sur la @fig-duo-2.

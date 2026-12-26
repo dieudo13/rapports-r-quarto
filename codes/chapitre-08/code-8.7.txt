@@ -1,0 +1,15 @@
+ggplot(pyramide_donnees,
+       aes(n_signe, classe_age, fill = sexe)) +        # (1)
+  # barres au contour noir et fin
+  geom_col(width = 0.9, colour = "black",
+           linewidth = 0.3) +
+  # axe central, entre les hommes et les femmes
+  geom_vline(xintercept = 0) +                         # (2)
+  # écrire 100, et non -100
+  scale_x_continuous(labels = abs) +                   # (3)
+  # une couleur et un mot pour chaque sexe
+  scale_fill_manual(                                   # (4)
+    values = c(F = "#2C7FB8", M = "#A6CEE3"),
+    labels = c(F = "Femmes", M = "Hommes")) +
+  labs(x = "Nombre de cas", y = "Classe d'âge (années)",
+       fill = NULL)

@@ -1,0 +1,3 @@
+# R/diffuser.R : déposer les documents et écrire à l'équipe
+library(blastula)   # écrire et envoyer les courriels
+library(keyring)    # le coffre-fort des mots de passe

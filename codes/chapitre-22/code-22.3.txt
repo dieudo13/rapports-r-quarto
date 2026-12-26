@@ -1,0 +1,23 @@
+# --- 1. Contrôler le fichier de données -----------------------
+controler <- function(d) {
+  create_agent(d, label = "Données de surveillance",   # (1)
+               lang = "fr") |>
+    # les colonnes attendues sont là
+    col_exists(c("id_cas", "date_debut",               # (2)
+                 "date_hospitalisation", "date_issue",
+                 "issue", "age", "sexe", "hopital",
+                 "lon", "lat")) |>
+    # aucun malade compté deux fois
+    rows_distinct(columns = "id_cas") |>               # (3)
+    # une date de début plausible, jamais dans le futur
+    col_vals_between("date_debut", as.Date("2000-01-01"),  # (4)
+                     Sys.Date(), na_pass = TRUE) |>
+    # âges possibles, cases vides acceptées
+    col_vals_between("age", 0, 110, na_pass = TRUE) |>  # (5)
+    # deux codes pour le sexe, ou une case vide
+    col_vals_in_set("sexe", c("F", "M", NA)) |>        # (6)
+    # deux issues possibles, ou une case vide
+    col_vals_in_set("issue",                           # (7)
+                    c("Décès", "Guérison", NA)) |>
+    interrogate()                                      # (8)
+}

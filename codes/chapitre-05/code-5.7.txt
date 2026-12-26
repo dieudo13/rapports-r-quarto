@@ -1,0 +1,2 @@
+# transformer trois textes en nombres
+as.numeric(c("12", "34", "56 ans"))

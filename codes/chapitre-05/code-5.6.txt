@@ -1,0 +1,7 @@
+```{r}
+#| label: chargement
+#| echo: false
+#| message: false
+# charger les outils de préparation et de dessin
+library(tidyverse)
+```

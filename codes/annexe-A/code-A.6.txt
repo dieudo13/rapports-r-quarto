@@ -1,0 +1,8 @@
+# charger les verbes
+library(tidyverse)
+
+malades |>
+  # garder les adultes
+  filter(age >= 18) |>
+  # compter par sexe
+  count(sexe)

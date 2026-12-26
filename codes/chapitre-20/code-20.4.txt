@@ -1,0 +1,16 @@
+# --- 2. Écrire la liste des documents à produire --------------
+lister_documents <- function(hopitaux) {               # (1)
+  # chaque hôpital, avec chaque document
+  par_hopital <- expand_grid(                          # (2)
+    hopital = c("Tous les hôpitaux", hopitaux),        # (3)
+    tribble(~source,            ~format, ~extension,   # (4)
+            "rapport.qmd",      "html",  "html",
+            "rapport.qmd",      "docx",  "docx",
+            "presentation.qmd", "pptx",  "pptx")
+  )
+  # un seul tableau de bord, pour tous les hôpitaux (5)
+  add_row(par_hopital,
+          hopital = "Tous les hôpitaux",
+          source = "tableau_de_bord.qmd",
+          format = "dashboard", extension = "html")
+}

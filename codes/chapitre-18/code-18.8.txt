@@ -1,0 +1,5 @@
+# une seule fois par projet
+install.packages("usethis")
+
+# écarter les données et les documents produits
+usethis::use_git_ignore(c("data/", "_sorties/", ".quarto/"))

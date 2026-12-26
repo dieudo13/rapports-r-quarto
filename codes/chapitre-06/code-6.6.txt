@@ -1,0 +1,6 @@
+# lundi de la semaine en cours
+debut_en_cours <- floor_date(date_rapport, "week",
+                             week_start = 1)
+# lundi de la semaine d'avant : sept jours plus tôt
+derniere_sem   <- debut_en_cours - 7
+derniere_sem

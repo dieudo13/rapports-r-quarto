@@ -1,0 +1,3 @@
+# compter les cas de la semaine d'avant
+n_prec <- sum(donnees$semaine == derniere_sem - 7)
+n_prec

@@ -1,0 +1,11 @@
+```{r}
+#| label: fig-paire
+#| fig-cap:                 # une légende par figure
+#|   - "Cas par semaine"
+#|   - "Cas par classe d'âge"
+#| layout-ncol: 2
+#| fig-width: 3
+#| fig-asp: 0.75
+courbe
+par_age
+```

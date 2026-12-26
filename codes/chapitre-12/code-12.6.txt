@@ -1,0 +1,13 @@
+# --- 2. Décrire une évolution en quelques mots ----------------
+decrire_tendance <- function(n, n_prec, seuil = 0.05) {  # (1)
+  # semaine d'avant sans aucun cas : pas de division (2)
+  if (n == 0 && n_prec == 0) return("aucun cas depuis deux semaines")
+  if (n_prec == 0) return("une reprise ou un début")
+  evol <- (n - n_prec) / n_prec                        # (3)
+  # écart plus petit que le seuil : la situation est stable
+  if (abs(evol) < seuil) return("une situation stable")  # (4)
+  sens <- if (evol > 0) "une hausse de" else "une baisse de"  # (5)
+  paste(sens, scales::percent(abs(evol), accuracy = 0.1,  # (6)
+                              decimal.mark = ",",
+                              suffix = "\u00a0%"))
+}

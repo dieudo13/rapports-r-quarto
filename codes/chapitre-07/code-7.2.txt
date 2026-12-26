@@ -1,0 +1,13 @@
+tab_hopital <- donnees |>
+  # une ligne par hôpital
+  group_by(hopital) |>
+  summarise(
+    Cas   = n(),
+    Décès = sum(issue == "Décès", na.rm = TRUE),       # (1)
+    `Issues connues` = sum(!is.na(issue)),             # (2)
+    `Létalité (%)` = round(                            # (3)
+      100 * Décès / `Issues connues`, 1)
+  ) |>
+  arrange(desc(Cas))                                   # (4)
+# afficher le tableau
+tab_hopital

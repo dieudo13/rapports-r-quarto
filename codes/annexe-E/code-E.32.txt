@@ -1,0 +1,4 @@
+  tar_quarto(synthese, "synthese.qmd",
+             extra_files = c(communs, "_section_hopital.qmd",
+                             "_methode.qmd", "references.bib",
+                             "vancouver.csl", "modele.docx"))

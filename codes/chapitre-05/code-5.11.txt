@@ -1,0 +1,10 @@
+---
+title: "Rapport hebdomadaire de surveillance"
+author: "Équipe de surveillance"
+lang: fr
+format: html
+execute:
+  echo: false       # cacher le code
+  warning: false    # cacher les avertissements
+  message: false    # cacher les messages
+---

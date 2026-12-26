@@ -1,0 +1,2 @@
+# nombre de cas pour chaque hôpital
+count(donnees, hopital)

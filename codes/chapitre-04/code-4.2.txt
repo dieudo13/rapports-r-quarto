@@ -1,0 +1,5 @@
+1. Recevoir les données
+2. Vérifier les données
+    a. Contrôler les dates
+    b. Chercher les doublons
+3. Produire le rapport

@@ -1,0 +1,7 @@
+---                                    # (1)
+title: "Rapport de la semaine"         # (2)
+lang: fr
+format:                                # (3)
+  html:                                # (4)
+    toc: true                          # (5)
+---

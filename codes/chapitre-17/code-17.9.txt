@@ -1,0 +1,10 @@
+**`r params$hopital`.** `r semaine_txt`.
+
+## Messages clés
+
+- **`r cas_txt`** dans la semaine : `r tendance`.
+- Décès de la semaine, tous malades confondus : **`r deces_txt`**.
+- Total depuis avril 2014 : `r accorder(nrow(donnees), "cas")`.
+
+Chiffres provisoires : des cas de la dernière semaine restent
+à déclarer. Hôpitaux sans cas cette semaine : `r muets_txt`.

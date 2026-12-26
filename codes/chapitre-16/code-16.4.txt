@@ -1,0 +1,9 @@
+## {.sidebar width="200px"}
+
+```{r}
+# nom interne, titre pour le lecteur, données, colonne
+crosstalk::filter_checkbox("hopital", "Hôpital",
+                           cas_partages, ~Hôpital)
+```
+
+Le filtre agit sur la carte et sur le tableau.

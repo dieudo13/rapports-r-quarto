@@ -1,0 +1,18 @@
+# --- 3. Produire un document et le ranger ---------------------
+rendre <- function(source, format, extension, hopital,  # (1)
+                   date_rapport, dossier) {
+  # exemple : rapport_military_hospital.docx (2)
+  nom <- paste0(tools::file_path_sans_ext(source), "_",
+                nom_court(hopital), ".", extension)
+  message("Rendu : ", nom)                             # (3)
+  quarto::quarto_render(                               # (4)
+    here(source), output_format = format, output_file = nom,
+    execute_params = list(hopital = hopital,           # (5)
+                          date_rapport = format(date_rapport)),
+    quiet = TRUE)
+  # Quarto écrit dans _sorties : déplacer vers le dossier daté (6)
+  range <- file.rename(here("_sorties", nom), file.path(dossier, nom))
+  # déplacement refusé : le dire, au lieu de continuer (7)
+  if (!range) stop("Fichier non rangé, peut-être ouvert : ", nom)
+  nom
+}

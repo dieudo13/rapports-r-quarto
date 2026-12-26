@@ -1,0 +1,2 @@
+#| fig-width: 6       # au lieu de 12
+#| fig-asp: 0.618     # au lieu de 0.3

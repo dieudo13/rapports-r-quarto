@@ -1,0 +1,8 @@
+jour_rapport: lundi          # jour de production
+heure_rapport: "07:00"       # heure de départ
+partage: "partage"           # plus tard : //serveur/surveillance
+expediteur: surveillance@structure.org
+destinataires:
+  - equipe@structure.org
+responsable: analyste@structure.org   # prévenu en cas d'échec
+envoi_reel: false            # true : les courriels partent

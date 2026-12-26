@@ -1,0 +1,10 @@
+---
+title: "Cahier d'essai"
+lang: fr
+format: html
+---
+
+```{r}
+# lire le fichier des cas
+donnees <- read.csv("data/surveillance.csv")
+```

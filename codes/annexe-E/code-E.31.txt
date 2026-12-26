@@ -1,0 +1,7 @@
+essai <- safely(rendre)(
+  "rapport.qmd", "html", "html", "Militari",
+  date_rapport = as.Date("2014-09-01"),
+  dossier = "livraisons"
+)
+# TRUE : une erreur a bien été notée
+!is.null(essai$error)

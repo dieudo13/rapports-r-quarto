@@ -1,0 +1,7 @@
+# --- 7. Écrire un nom de fichier sans accent ni espace --------
+nom_court <- function(x) {
+  stringi::stri_trans_general(x, "Latin-ASCII") |>     # (1)
+    str_to_lower() |>                                  # (2)
+    str_replace_all("[^a-z0-9]+", "_") |>              # (3)
+    str_remove("_$")                                   # (4)
+}

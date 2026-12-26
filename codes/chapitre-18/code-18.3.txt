@@ -1,0 +1,5 @@
+## Méthode
+
+La létalité est le nombre de décès, divisé par le nombre
+d'issues connues. Une issue sans date est comptée comme
+inconnue. Les calculs ont été faits avec R [@r2026].

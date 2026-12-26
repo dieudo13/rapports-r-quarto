@@ -1,0 +1,2 @@
+# garder les lignes où reussi vaut FALSE
+filter(bilan, !reussi)

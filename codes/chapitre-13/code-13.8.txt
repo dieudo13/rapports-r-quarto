@@ -1,0 +1,2 @@
+# afficher la fiche de R, prête à copier
+toBibtex(citation())

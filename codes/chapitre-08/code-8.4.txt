@@ -1,0 +1,10 @@
+ggplot(par_semaine, aes(semaine, n)) +
+  # une barre couvre sept jours, à partir du lundi
+  geom_col(width = 7, just = 0, fill = "#2C7FB8",      # (1)
+           colour = "black", linewidth = 0.2) +
+  # barres posées sur l'axe, 5 % de marge en haut
+  scale_y_continuous(                                  # (2)
+    expand = expansion(mult = c(0, 0.05))) +
+  # titres des axes
+  labs(x = "Semaine de début des symptômes",
+       y = "Nombre de cas")

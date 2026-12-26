@@ -1,0 +1,19 @@
+```{r}
+#| label: tbl-etroit
+#| tbl-cap: "Cas par classe d'âge"
+donnees |>
+  count(classe_age) |>                                 # (1)
+  gt() |>                                              # (2)
+  cols_label(classe_age = "Âge (années)", n = "Cas") |>
+  style_tableau() |>
+  # réglages propres à ce tableau, après le style commun
+  tab_options(                                         # (3)
+    table.width = pct(50),          # moitié de la page
+    table.font.size = px(14),       # taille du texte
+    data_row.padding = px(3)        # lignes resserrées
+  ) |>
+  # part de chaque colonne dans le tableau
+  cols_width(classe_age ~ pct(70), n ~ pct(30)) |>     # (4)
+  # texte à gauche dans la première colonne
+  cols_align("left", columns = classe_age)             # (5)
+```

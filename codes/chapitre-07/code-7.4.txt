@@ -1,0 +1,2 @@
+# --- 5. Charger le style de publication -----------------------
+source(here("R", "styles.R"))

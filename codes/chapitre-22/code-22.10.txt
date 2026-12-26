@@ -1,0 +1,4 @@
+# --- 4. Masquer les petits effectifs --------------------------
+masquer <- function(x, seuil = 5) {
+  if_else(x > 0 & x < seuil, paste("<", seuil), as.character(x))
+}

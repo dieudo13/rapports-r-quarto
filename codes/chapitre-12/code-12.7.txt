@@ -1,0 +1,5 @@
+decrire_tendance(161, 139)                 # une hausse
+decrire_tendance(253, 264)                 # un petit écart
+decrire_tendance(253, 264, seuil = 0.01)   # seuil plus strict
+decrire_tendance(5, 0)                     # aucun cas avant
+decrire_tendance(0, 0)                     # aucun cas du tout

@@ -1,0 +1,3 @@
+# comparer les deux semaines qui précèdent la semaine décrite
+tendance <- decrire_tendance(
+  n_prec, sum(donnees$semaine == derniere_sem - 14))

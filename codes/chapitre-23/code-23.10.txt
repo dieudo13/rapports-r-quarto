@@ -1,0 +1,8 @@
+# à faire une seule fois, à la main, dans la console
+blastula::create_smtp_creds_key(
+  id   = "surveillance",             # le nom de la clé
+  user = "surveillance@structure.org",
+  host = "smtp.structure.org",       # le serveur de courrier
+  port = 465,
+  use_ssl = TRUE                     # échange chiffré
+)

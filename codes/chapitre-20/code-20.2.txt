@@ -1,0 +1,10 @@
+# --- 1. Charger les données et les indicateurs d'une date -----
+charger <- function(date_rapport) {                    # (1)
+  params <- list(hopital = "Tous les hôpitaux",        # (2)
+                 date_rapport = format(date_rapport))
+  # local = TRUE : les objets restent dans cette fonction (3)
+  source(here("R", "preparation.R"), local = TRUE)
+  source(here("R", "indicateurs.R"), local = TRUE)
+  # renvoyer tous les objets, dans une liste (4)
+  as.list(environment())
+}

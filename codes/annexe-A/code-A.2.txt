@@ -1,0 +1,5 @@
+# ranger deux nombres dans deux objets
+cas <- 161
+deces <- 45
+# les utiliser dans un calcul
+cas - deces

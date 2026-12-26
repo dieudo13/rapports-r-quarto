@@ -1,0 +1,6 @@
+# dans importer.R : un numéro de ligne comme identifiant
+id_cas = as.character(row_number()),
+
+# dans controles.R : la règle sur les doublons
+rows_distinct(columns = c("date_debut", "age",
+                          "sexe", "hopital")) |>

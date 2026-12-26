@@ -1,0 +1,2 @@
+# erreur volontaire : le bon nom est gtsummary
+library(gtsumary)

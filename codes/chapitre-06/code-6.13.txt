@@ -1,0 +1,2 @@
+# nombre de cas de la semaine décrite
+nrow(sem_courante)

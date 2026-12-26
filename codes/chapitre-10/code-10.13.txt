@@ -1,0 +1,2 @@
+# avancer la date du rapport de deux mois
+date_rapport <- as.Date("2014-11-03")

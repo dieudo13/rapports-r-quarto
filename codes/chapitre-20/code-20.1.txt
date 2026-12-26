@@ -1,0 +1,4 @@
+# R/produire_tout.R : tous les documents d'une semaine
+library(tidyverse)
+library(here)
+source(here("R", "fonctions.R"))

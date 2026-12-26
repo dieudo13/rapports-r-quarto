@@ -1,0 +1,3 @@
+# aucun décès : l'écrire en toutes lettres
+deces_txt <- if (n_deces == 0) "aucun décès" else
+  paste(n_deces, "décès")

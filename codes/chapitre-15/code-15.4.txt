@@ -1,0 +1,7 @@
+```{r}
+#| label: preparation
+#| include: false
+# les données et les fonctions, puis les résultats communs
+source(here::here("R", "preparation.R"))
+source(here::here("R", "indicateurs.R"))
+```

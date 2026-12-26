@@ -1,0 +1,6 @@
+# réunir quatre âges
+ages <- c(12, 45, 30, 8)
+# combien d'âges ?
+length(ages)
+# le plus grand
+max(ages)

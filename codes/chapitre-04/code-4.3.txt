@@ -1,0 +1,4 @@
+| Rôle       | Personne         |
+|------------|------------------|
+| Rédaction  | Analyste         |
+| Validation | Chef de service  |

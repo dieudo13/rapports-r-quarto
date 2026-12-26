@@ -1,0 +1,12 @@
+# --- 4. Le dépôt et le courriel d'une semaine -----------------
+diffuser <- function(date_rapport, reglages) {
+  dossier <- here("livraisons", format(date_rapport))  # (1)
+  # entraînement : déposer dans le projet, pas chez l'équipe (2)
+  partage <- if (isTRUE(reglages$envoi_reel)) reglages$partage else
+    "partage"
+  cible   <- deposer(dossier, partage)                 # (3)
+  ind     <- charger(date_rapport)                     # (4)
+  envoyer(ecrire_courriel(ind, cible),                 # (5)
+          paste("Surveillance", ind$semaine_txt),
+          reglages$destinataires, reglages)
+}

@@ -1,0 +1,4 @@
+# hôpitaux qui ont déclaré au moins dix cas cette semaine
+actifs <- sem_courante |>
+  count(hopital, sort = TRUE) |>
+  filter(n >= 10)

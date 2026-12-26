@@ -1,0 +1,6 @@
+```{r}
+#| label: essai-taille
+#| fig-width: 6       # 6 pouces, soit 15,2 cm
+#| fig-height: 3      # 3 pouces, soit 7,6 cm
+courbe
+```

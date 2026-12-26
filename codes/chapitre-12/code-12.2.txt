@@ -1,0 +1,5 @@
+# écrire un nombre suivi du mot bien accordé
+accorder <- function(n, singulier, pluriel) {          # (1)
+  if (n <= 1) paste(n, singulier) else                 # (2)
+    paste(n, pluriel)
+}                                                      # (3)

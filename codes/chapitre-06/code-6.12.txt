@@ -1,0 +1,2 @@
+# nombre de cas par classe d'âge
+count(donnees, classe_age)

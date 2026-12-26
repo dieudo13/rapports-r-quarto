@@ -20,6 +20,7 @@ format:
     number-sections: true
 fig-width: 6
 fig-asp: 0.618
+fig-align: center
 crossref:
   tbl-title: "Tableau"
   tbl-prefix: "Tableau"
@@ -87,7 +88,6 @@ La @fig-courbe montre les cas par semaine.
 #| label: fig-courbe
 #| fig-cap: "Cas par semaine"
 #| fig-alt: "Nombre de cas par semaine"
-#| fig-align: center
 #| fig-asp: 0.5
 afficher(courbe)
 ```

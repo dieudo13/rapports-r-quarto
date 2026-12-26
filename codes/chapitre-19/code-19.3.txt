@@ -1,0 +1,2 @@
+# essai : faire comme si cet hôpital n'existait pas
+tab_hopital <- filter(tab_hopital, Hôpital != "Rokupa Hospital")

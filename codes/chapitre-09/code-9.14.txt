@@ -1,0 +1,8 @@
+::: {#fig-photos layout-ncol=2}
+
+![Avant la formation](avant.png)
+
+![Après la formation](apres.png)
+
+La salle de surveillance
+:::

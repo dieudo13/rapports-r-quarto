@@ -1,0 +1,15 @@
+# étape 1 : les données seules
+ggplot(par_semaine)                                    # (1)
+
+# étape 2 : les axes
+ggplot(par_semaine, aes(semaine, n))                   # (2)
+
+# étape 3 : une barre par semaine
+ggplot(par_semaine, aes(semaine, n)) +
+  geom_col()                                           # (3)
+
+# étape 4 : la couleur, les titres et le thème
+ggplot(par_semaine, aes(semaine, n)) +
+  geom_col(fill = "#2C7FB8") +
+  labs(x = "Semaine de début", y = "Nombre de cas") +  # (4)
+  theme_minimal()

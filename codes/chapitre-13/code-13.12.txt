@@ -1,0 +1,5 @@
+## Méthode
+
+Les calculs ont été faits avec R [@r2026].
+
+## Références

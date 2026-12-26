@@ -1,0 +1,7 @@
+```{r}
+#| echo: false
+#| output: asis
+# deux puces, écrites par R ; \n passe à la ligne
+cat("- **Connaught Hospital** : 273 cas\n")
+cat("- **Rokupa Hospital** : 65 cas\n")
+```

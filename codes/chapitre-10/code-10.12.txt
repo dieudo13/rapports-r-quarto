@@ -1,0 +1,8 @@
+## Messages clés
+
+- Semaine du `r format(derniere_sem, "%d/%m/%Y")` :
+  **`r cas_txt`**, `r tendance`.
+- Décès de la semaine, tous malades confondus :
+  **`r deces_txt`**.
+- Total depuis avril 2014 :
+  `r format(nrow(donnees), big.mark = "\u00a0")` cas.

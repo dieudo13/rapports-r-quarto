@@ -15,6 +15,7 @@ Pour tout prendre d'un coup : bouton vert **Code**, puis **Download ZIP**.
 | Dossier | Contenu | Où le mettre dans votre projet |
 |---|---|---|
 | `data/` | `surveillance.csv` (les cas), `freetown.geojson` (le fond de carte), `export_exemple.xlsx` (un faux export, pour s'exercer au chapitre 25), `00_creer_donnees.R` (le script qui crée les données) | dossier `data` |
+| `codes/` | tous les codes du livre, un dossier par chapitre, un fichier par numéro (code 3.2 : `chapitre-03/code-3.2.txt`) | à recopier dans vos fichiers |
 | `modeles/` | `modele.docx`, `modele.pptx`, `logo.png`, `vancouver.csl` | à la racine du projet |
 | `modeles/beamer/` | dix modèles PowerPoint qui imitent le style de beamer | à la racine, au choix |
 | `etapes/partie-1/` | le projet tel qu'il est à la fin du chapitre 11 | pour comparer avec le vôtre |
@@ -34,7 +35,7 @@ Dans `projet/`, le fichier `.gitignore` écarte de Git les dossiers `data/`, `li
 
 ## Licences
 
-- **Scripts** (`projet/`, `projet-totaux/`, `etapes/`, `00_creer_donnees.R`) : licence MIT, voir `LICENSE`.
+- **Scripts** (`codes/`, `projet/`, `projet-totaux/`, `etapes/`, `00_creer_donnees.R`) : licence MIT, voir `LICENSE`.
 - **`surveillance.csv`** : tiré du jeu `ebola_sim_clean` du package R [outbreaks](https://cran.r-project.org/package=outbreaks), traduit et complété d'un âge simulé. Licence GPL (version 2 ou suivante).
 - **`freetown.geojson`** : contours de [geoBoundaries](https://www.geoboundaries.org) (Sierra Leone, ADM3), découpés et simplifiés. Licence CC BY 4.0.
 - **`vancouver.csl`** : style du projet [Citation Style Language](https://citationstyles.org). Licence CC BY-SA 3.0.

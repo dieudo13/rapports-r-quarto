@@ -1,0 +1,14 @@
+```{r}
+#| label: fig-trio
+#| fig-cap: "Les cas sous trois angles"
+#| fig-subcap:
+#|   - "Par semaine"
+#|   - "Par classe d'âge"
+#|   - "Par sexe"
+#| layout: [[1], [1, 1]]    # une figure, puis deux
+#| fig-width: 4
+#| fig-asp: 0.55
+courbe
+par_age
+par_sexe
+```

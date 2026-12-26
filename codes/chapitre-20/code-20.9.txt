@@ -1,0 +1,2 @@
+source("R/produire_tout.R")
+bilan <- produire_tout(as.Date("2014-09-01"))

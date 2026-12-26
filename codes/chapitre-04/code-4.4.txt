@@ -1,0 +1,17 @@
+## Messages clés
+
+<!-- trois messages au plus, le plus important en premier -->
+
+- Le nombre de cas **augmente**.
+- Les données viennent de *plusieurs hôpitaux*.
+
+## Situation par hôpital
+
+Cette section présentera les cas par hôpital.
+
+## Évolution dans le temps
+
+<!-- la note de bas de page définit le terme technique -->
+
+Cette section présentera la courbe épidémique^[Nombre de cas
+par semaine de début des symptômes.].

@@ -1,0 +1,3 @@
+# une ligne par cas : compter les lignes suffit
+n_cas <- nrow(sem_courante)
+n_cas

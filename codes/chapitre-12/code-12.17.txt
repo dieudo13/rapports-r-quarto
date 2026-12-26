@@ -1,0 +1,6 @@
+format:
+  # html et docx : gardez vos lignes, sans rien changer
+  typst:                       # le PDF, sans rien installer
+    papersize: a4              # le format de la feuille
+    toc: true
+    number-sections: true

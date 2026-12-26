@@ -1,0 +1,14 @@
+```{r}
+#| label: preparation
+#| include: false
+source(here::here("R", "preparation.R"))
+source(here::here("R", "indicateurs.R"))
+
+# compter les cas par hôpital et par carré d'environ un kilomètre
+cas_partages <- sem_courante |>
+  count(Hôpital = hopital,                             # (1)
+        Longitude = round(lon, 2),                     # (2)
+        Latitude  = round(lat, 2),
+        name = "Cas", sort = TRUE) |>                  # (3)
+  crosstalk::SharedData$new()                          # (4)
+```

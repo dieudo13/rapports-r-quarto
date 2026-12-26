@@ -1,0 +1,7 @@
+# créer le dossier s'il n'existe pas encore
+dir.create("figures", showWarnings = FALSE)
+
+# enregistrer la courbe aux dimensions de la revue
+ggsave("figures/courbe.png", plot = courbe,
+       width = 16, height = 9, units = "cm",
+       dpi = 300)

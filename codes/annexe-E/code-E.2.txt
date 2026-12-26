@@ -1,0 +1,4 @@
+title: "Bilan mensuel"             # une espace après les deux-points
+subtitle: "Paludisme : août"       # des guillemets
+execute:
+  echo: false                      # un mot anglais

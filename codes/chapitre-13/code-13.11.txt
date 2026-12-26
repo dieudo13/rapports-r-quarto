@@ -1,0 +1,6 @@
+bibliography: references.bib   # le carnet des références
+csl: vancouver.csl             # leur présentation
+format:
+  typst:
+    papersize: a4
+    citeproc: true             # même présentation dans le PDF

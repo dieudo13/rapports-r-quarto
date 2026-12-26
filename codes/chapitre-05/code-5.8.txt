@@ -1,0 +1,8 @@
+```{r}
+# annoncer l'étape
+message("Lecture des âges")
+# lire trois âges, dont un mal saisi
+ages <- as.numeric(c("12", "34", "56 ans"))
+# calculer la moyenne des âges lisibles
+mean(ages, na.rm = TRUE)
+```

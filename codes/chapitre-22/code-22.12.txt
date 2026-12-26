@@ -1,0 +1,4 @@
+gt(tab_public) |>
+  # toutes les colonnes, sauf la première
+  cols_align("right", columns = -1) |>
+  style_tableau()

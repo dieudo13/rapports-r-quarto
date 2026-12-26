@@ -1,0 +1,28 @@
+La @fig-courbe montre les cas par semaine.
+
+```{r}
+#| label: fig-courbe
+#| fig-cap: "Cas par semaine de début des symptômes"
+#| fig-alt: "Nombre de cas par semaine, en hausse"
+#| fig-width: 8
+#| fig-height: 4
+# une graduation toutes les quatre semaines
+reperes <- seq(min(donnees$semaine), max(donnees$semaine),  # (1)
+               by = "4 weeks")
+
+courbe <- donnees |>                                   # (2)
+  # compter les cas de chaque semaine
+  count(semaine) |>                                    # (3)
+  ggplot(aes(semaine, n)) +
+  # une barre couvre sept jours, à partir du lundi
+  geom_col(width = 7, just = 0, fill = "#2C7FB8",      # (4)
+           colour = "black", linewidth = 0.2) +
+  # dates écrites jour/mois
+  scale_x_date(breaks = reperes, date_labels = "%d/%m") +  # (5)
+  # barres posées sur l'axe
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +  # (6)
+  labs(x = "Semaine de début des symptômes",           # (7)
+       y = "Nombre de cas")
+# afficher la figure (8)
+courbe
+```

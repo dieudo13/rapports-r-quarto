@@ -1,0 +1,17 @@
+---
+title: "Rapport hebdomadaire de surveillance"
+author: "Équipe de surveillance"
+lang: fr
+format: html
+---
+
+## Introduction
+
+Ce rapport présente la situation épidémiologique de la semaine.
+
+```{r}
+# lire le fichier des cas
+donnees <- read.csv("data/surveillance.csv")
+# compter les lignes, donc les cas
+nrow(donnees)
+```

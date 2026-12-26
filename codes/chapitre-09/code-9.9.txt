@@ -1,0 +1,9 @@
+```{r}
+#| label: fig-legende
+#| fig-cap: "Cas par semaine, avril à août 2014"
+#| fig-cap-location: top     # top, bottom ou margin
+#| fig-alt: "Nombre de cas par semaine, en hausse"
+#| fig-width: 6
+#| fig-asp: 0.5
+courbe
+```

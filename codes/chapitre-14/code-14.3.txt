@@ -1,0 +1,20 @@
+```{r}
+#| label: fig-courbe
+#| fig-cap: "Cas par semaine de début des symptômes"
+#| fig-alt: "Nombre de cas par semaine de début des symptômes"
+#| fig-asp: 0.5
+courbe <- donnees |>
+  count(semaine) |>
+  # écrire la phrase de chaque bulle
+  mutate(bulle = paste0("Semaine du ",                 # (1)
+                        format(semaine, "%d/%m/%Y"),
+                        "<br>", n, " cas")) |>         # (2)
+  ggplot(aes(semaine, n, text = bulle)) +              # (3)
+  geom_col(width = 7, just = 0, fill = "#2C7FB8",
+           colour = "black", linewidth = 0.2) +
+  scale_x_date(date_labels = "%d/%m") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "Semaine de début des symptômes",
+       y = "Nombre de cas")
+afficher(courbe)                                       # (4)
+```

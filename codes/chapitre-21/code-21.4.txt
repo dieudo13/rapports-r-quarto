@@ -1,0 +1,4 @@
+# les cibles à refaire
+targets::tar_outdated()
+# le dessin des cibles, dans l'onglet Viewer
+targets::tar_visnetwork()

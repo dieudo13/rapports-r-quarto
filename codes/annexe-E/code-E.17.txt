@@ -1,0 +1,8 @@
+  # nombre de cas, puis part dans le total
+  mutate(bulle = paste0("Semaine du ",
+                        format(semaine, "%d/%m/%Y"),
+                        "<br>", n, " cas, soit ",
+                        scales::percent(n / sum(n),
+                                        accuracy = 0.1,
+                                        decimal.mark = ",",
+                                        suffix = " %"))) |>

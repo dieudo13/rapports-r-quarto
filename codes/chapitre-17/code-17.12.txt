@@ -1,0 +1,1 @@
+quarto render rapport.qmd --to docx -P hopital:"Military Hospital" -P date_rapport:2014-11-03

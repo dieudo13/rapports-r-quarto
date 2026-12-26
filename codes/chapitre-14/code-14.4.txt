@@ -1,0 +1,8 @@
+# --- 4. Afficher un graphique selon le format -----------------
+afficher <- function(p) {
+  # Word, PowerPoint, PDF : le graphique reste une image
+  if (!knitr::is_html_output()) return(p)
+  # page web : graphique interactif, sans barre d'outils
+  plotly::ggplotly(p, tooltip = "text") |>
+    plotly::config(displayModeBar = FALSE)
+}

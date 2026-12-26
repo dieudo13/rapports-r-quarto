@@ -1,0 +1,23 @@
+## Column
+
+### Row {height=20%}
+
+```{r}
+#| content: valuebox
+#| title: "Cas de la semaine"
+list(icon = "clipboard-pulse", color = "primary", value = n_cas)
+```
+
+```{r}
+#| content: valuebox
+#| title: "Décès de la semaine"
+list(icon = "heart-pulse", color = "danger",
+     # sans issue dans le fichier, le nombre est inconnu
+     value = if (sans_issue) "?" else n_deces)
+```
+
+```{r}
+#| content: valuebox
+#| title: "Évolution"
+list(icon = "graph-up", color = "secondary", value = evol_txt)
+```

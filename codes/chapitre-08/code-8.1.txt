@@ -1,0 +1,4 @@
+# une ligne par semaine
+par_semaine <- count(donnees, semaine)
+# afficher les quatre dernières
+tail(par_semaine, 4)

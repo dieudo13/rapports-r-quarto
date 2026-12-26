@@ -1,0 +1,2 @@
+# --- 6. Charger les fonctions du projet -----------------------
+source(here("R", "fonctions.R"))

@@ -1,0 +1,6 @@
+# charger les packages
+library(tidyverse)                                      # (1)
+library(here)                                           # (2)
+
+# lire le fichier du dossier data
+donnees <- read_csv(here("data", "surveillance.csv"))   # (3)

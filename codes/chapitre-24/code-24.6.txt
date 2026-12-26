@@ -1,0 +1,3 @@
+# l'adresse du programme, avec ses guillemets
+chemin <- file.path(R.home("bin"), "Rscript.exe")
+writeLines(dQuote(normalizePath(chemin), FALSE))

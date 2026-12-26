@@ -1,0 +1,2 @@
+# R/fonctions.R : les fonctions maison du projet
+library(flextable)   # tableaux pour Word et PowerPoint

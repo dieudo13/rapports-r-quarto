@@ -1,0 +1,23 @@
+```{r}
+#| label: fig-pyramide
+#| fig-cap: "Cas par classe d'âge et par sexe"
+#| fig-alt: "Cas par classe d'âge, hommes à gauche, femmes à droite"
+pyramide_donnees <- donnees |>
+  count(classe_age, sexe) |>
+  # la phrase de chaque barre, et le sexe en toutes lettres
+  mutate(n_signe = if_else(sexe == "M", -n, n),
+         bulle = paste0(classe_age, " ans : ", n, " cas"),
+         sexe  = if_else(sexe == "M", "Hommes", "Femmes"))
+
+pyramide <- ggplot(pyramide_donnees,
+                   aes(n_signe, classe_age, fill = sexe,
+                       text = bulle)) +
+  geom_col(width = 0.9, colour = "black", linewidth = 0.3) +
+  geom_vline(xintercept = 0) +
+  scale_x_continuous(labels = abs) +
+  scale_fill_manual(values = c(Femmes = "#2C7FB8",
+                               Hommes = "#A6CEE3")) +
+  labs(x = "Nombre de cas", y = "Classe d'âge (années)",
+       fill = NULL)
+afficher(pyramide)
+```

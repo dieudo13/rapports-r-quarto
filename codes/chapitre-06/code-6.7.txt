@@ -1,0 +1,5 @@
+# garder les cas débutés avant la semaine en cours
+retenus <- donnees |>
+  filter(date_debut < debut_en_cours)
+# compter les cas gardés
+nrow(retenus)

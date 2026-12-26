@@ -1,0 +1,11 @@
+# --- 3. Envoyer, ou garder une copie pour s'entraîner ---------
+envoyer <- function(courriel, sujet, destinataires, reglages) {
+  if (!isTRUE(reglages$envoi_reel)) {                  # (1)
+    copie <- here("livraisons", paste0(nom_court(sujet), ".html"))  # (2)
+    writeLines(courriel$html_str, copie)               # (3)
+    return(invisible(copie))                           # (4)
+  }
+  smtp_send(courriel, to = destinataires,              # (5)
+            from = reglages$expediteur, subject = sujet,
+            credentials = creds_key("surveillance"))   # (6)
+}

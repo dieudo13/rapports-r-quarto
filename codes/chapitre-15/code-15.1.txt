@@ -1,0 +1,4 @@
+```{r}
+# erreur volontaire : cet objet vient du rapport
+afficher(courbe)
+```

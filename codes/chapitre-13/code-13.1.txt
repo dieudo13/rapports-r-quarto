@@ -1,0 +1,4 @@
+::: {.callout-important}
+## Alerte
+Le nombre de cas dépasse le seuil.
+:::

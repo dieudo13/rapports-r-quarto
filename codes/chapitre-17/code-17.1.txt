@@ -1,0 +1,3 @@
+params:
+  hopital: "Tous les hôpitaux"   # ou le nom d'un hôpital
+  date_rapport: ""               # vide : R choisit la date

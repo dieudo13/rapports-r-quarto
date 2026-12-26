@@ -1,0 +1,6 @@
+format:
+  docx:
+    reference-doc: modele.docx   # le modèle de la structure
+    toc: true                    # table des matières
+    number-sections: true        # sections numérotées
+    fig-dpi: 300                 # déjà là, chapitre 9

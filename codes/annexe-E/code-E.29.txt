@@ -1,0 +1,8 @@
+  # le tableau de bord, puis la synthèse pour la direction
+  par_hopital |>
+    add_row(hopital = "Tous les hôpitaux",
+            source = "tableau_de_bord.qmd",
+            format = "dashboard", extension = "html") |>
+    add_row(hopital = "Tous les hôpitaux",
+            source = "synthese.qmd",
+            format = "docx", extension = "docx")

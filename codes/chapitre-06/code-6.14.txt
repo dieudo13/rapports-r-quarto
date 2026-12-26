@@ -1,0 +1,6 @@
+```{r}
+#| label: preparation
+#| include: false
+# exécuter le script qui prépare les données
+source(here::here("R", "preparation.R"))
+```

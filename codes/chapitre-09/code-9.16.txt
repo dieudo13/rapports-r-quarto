@@ -1,0 +1,22 @@
+```{r}
+#| label: tbl-duo
+#| tbl-cap: "Cas selon le sexe et selon l'issue"
+#| tbl-subcap:
+#|   - "Par sexe"
+#|   - "Par issue"
+#| layout-ncol: 2
+# premier tableau
+donnees |>
+  count(sexe) |>
+  gt() |>
+  cols_label(sexe = "Sexe", n = "Cas") |>
+  style_tableau()
+# second tableau
+donnees |>
+  count(issue) |>
+  gt() |>
+  # nommer les issues manquantes
+  sub_missing(missing_text = "Non connue") |>
+  cols_label(issue = "Issue", n = "Cas") |>
+  style_tableau()
+```

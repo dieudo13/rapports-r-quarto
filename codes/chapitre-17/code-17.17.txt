@@ -1,0 +1,3 @@
+**`r params$hopital`.** `r semaine_txt`.
+
+Chiffres provisoires : des cas restent à déclarer.

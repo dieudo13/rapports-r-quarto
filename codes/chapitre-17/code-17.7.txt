@@ -1,0 +1,4 @@
+# --- 5. Repérer les hôpitaux sans cas cette semaine -----------
+muets <- setdiff(donnees$hopital, sem_courante$hopital)
+muets_txt <- if (length(muets) == 0) "aucun" else
+  paste(muets, collapse = ", ")

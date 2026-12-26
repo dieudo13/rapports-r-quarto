@@ -1,0 +1,6 @@
+```{r}
+#| label: essai-ratio
+#| fig-width: 6
+#| fig-asp: 0.618     # hauteur = 6 x 0,618 = 3,7 pouces
+courbe
+```

@@ -1,0 +1,6 @@
+# jour, mois et année, séparés par des barres
+date_fr <- function(d) {
+  format(d, "%d/%m/%Y")
+}
+
+date_fr(as.Date("2014-08-25"))

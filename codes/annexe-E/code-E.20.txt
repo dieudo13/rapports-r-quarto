@@ -1,0 +1,13 @@
+```{r}
+#| output: asis
+#| fig-width: 11
+#| fig-height: 5
+# garder les hôpitaux d'au moins cent cas
+grands <- filter(tab_hopital, Cas >= 100)
+
+for (h in grands$Hôpital) {
+  cat("\n\n## ", h, "\n\n", sep = "")
+  print(dessiner_courbe(filter(donnees, hopital == h)))
+  cat("\n\n")
+}
+```

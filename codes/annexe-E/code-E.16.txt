@@ -1,0 +1,24 @@
+```{r}
+#| label: alerte
+#| echo: false
+#| output: asis
+seuil_alerte <- 100
+
+if (n_cas > seuil_alerte) {
+  writeLines(c(
+    "::: {.callout-important}",
+    paste("## Alerte : seuil de", seuil_alerte,
+          "cas dépassé"),
+    paste(cas_txt, "cette semaine."),
+    ":::"
+  ))
+} else {
+  # sous le seuil : un message rassurant
+  writeLines(c(
+    "::: {.callout-tip}",
+    "## Seuil non atteint",
+    paste(cas_txt, "cette semaine. La surveillance continue."),
+    ":::"
+  ))
+}
+```

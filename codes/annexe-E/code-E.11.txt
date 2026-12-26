@@ -1,0 +1,9 @@
+## Cas par âge et par sexe
+
+```{r}
+#| label: pyramide
+#| fig-width: 10
+#| fig-height: 5
+# placer ici le code 8.6, sans sa dernière ligne,
+# puis le code 8.7
+```

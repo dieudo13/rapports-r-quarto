@@ -1,0 +1,12 @@
+debut_semaine: lundi         # premier jour de la semaine
+date_simulee: 2026-11-02     # à effacer à l'étape 6
+seuil_alerte: 20             # nombre de cas par semaine
+jour_rapport: lundi          # jour de production
+heure_rapport: "10:00"       # heure de départ, après l'export
+partage: "partage"           # plus tard : //serveur/surveillance
+expediteur: surveillance@structure.org
+destinataires:
+  - equipe@structure.org
+responsable: analyste@structure.org   # prévenu en cas d'échec
+envoi_reel: false            # true : les courriels partent
+accepter_zero: false         # true : une semaine sans cas est normale

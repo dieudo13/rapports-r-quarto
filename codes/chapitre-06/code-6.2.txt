@@ -1,0 +1,2 @@
+# une ligne par colonne : nom, type, premières valeurs
+glimpse(donnees)

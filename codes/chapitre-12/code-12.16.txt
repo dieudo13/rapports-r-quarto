@@ -1,0 +1,15 @@
+```{r}
+#| label: tbl-hopital
+#| tbl-cap: "Cas, décès et létalité par hôpital"
+# résumer chaque hôpital, trier, puis mettre en page
+donnees |>
+  group_by(Hôpital = hopital) |>
+  summarise(
+    Cas   = n(),
+    Décès = sum(issue == "Décès", na.rm = TRUE),
+    `Issues connues` = sum(!is.na(issue)),
+    `Létalité (%)` = 100 * Décès / `Issues connues`
+  ) |>
+  arrange(desc(Cas)) |>
+  tableau(note = "Létalité : décès rapportés aux issues connues.")
+```

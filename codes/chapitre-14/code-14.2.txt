@@ -1,0 +1,2 @@
+# le graphique s'ouvre dans l'onglet Viewer
+plotly::ggplotly(courbe)

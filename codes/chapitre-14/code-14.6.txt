@@ -1,0 +1,13 @@
+::: {.content-visible when-format="html"}
+
+```{r}
+#| label: tbl-age-hopital
+#| tbl-cap: "Cas par hôpital et par classe d'âge"
+# compter chaque croisement, puis afficher
+donnees |>
+  count(Hôpital = hopital, `Classe d'âge` = classe_age,
+        name = "Cas") |>
+  explorer()
+```
+
+:::

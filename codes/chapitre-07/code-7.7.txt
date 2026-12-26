@@ -1,0 +1,23 @@
+Le @tbl-hopital présente les cas par hôpital.
+
+```{r}
+#| label: tbl-hopital
+#| tbl-cap: "Cas, décès et létalité par hôpital"
+# calculer une ligne par hôpital
+donnees |>
+  group_by(hopital) |>
+  summarise(
+    Cas   = n(),
+    Décès = sum(issue == "Décès", na.rm = TRUE),
+    `Issues connues` = sum(!is.na(issue)),
+    `Létalité (%)` = 100 * Décès / `Issues connues`
+  ) |>
+  arrange(desc(Cas)) |>
+  # mettre le résultat en page
+  gt() |>
+  cols_label(hopital = "Hôpital") |>
+  fmt_number(`Létalité (%)`, decimals = 1, dec_mark = ",") |>
+  tab_source_note(
+    "Létalité : décès rapportés aux issues connues.") |>
+  style_tableau()
+```

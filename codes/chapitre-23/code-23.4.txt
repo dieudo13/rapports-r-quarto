@@ -1,0 +1,11 @@
+# --- 1. Copier les documents sur le dossier partagé -----------
+deposer <- function(dossier, partage) {                # (1)
+  # un sous-dossier par semaine, comme 2014-09-01 (2)
+  cible <- file.path(partage, basename(dossier))
+  dir.create(cible, recursive = TRUE, showWarnings = FALSE)  # (3)
+  copies <- file.copy(list.files(dossier, full.names = TRUE),  # (4)
+                      cible, overwrite = TRUE)
+  # une seule copie manquée suffit pour tout arrêter (5)
+  if (!all(copies)) stop("Des fichiers n'ont pas été déposés.")
+  cible
+}

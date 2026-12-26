@@ -1,0 +1,4 @@
+# les indicateurs de la semaine, rangés dans une liste
+semaine <- charger(as.Date("2014-09-01"))
+semaine$cas_txt
+semaine$tendance

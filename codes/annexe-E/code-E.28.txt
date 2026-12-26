@@ -1,0 +1,2 @@
+bilan <- produire_tout(as.Date("2014-11-03"))
+bilan

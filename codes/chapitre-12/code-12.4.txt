@@ -1,0 +1,7 @@
+# sans pluriel indiqué, reprendre le singulier
+accorder <- function(n, singulier, pluriel = singulier) {
+  nombre <- format(n, big.mark = " ")   # 5829 devient 5 829
+  if (n <= 1) paste(nombre, singulier) else paste(nombre, pluriel)
+}
+
+accorder(45, "décès")

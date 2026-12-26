@@ -1,0 +1,5 @@
+- Cas confirmés
+- Cas probables
+    - avec un lien connu
+    - sans lien connu
+- Cas suspects

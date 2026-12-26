@@ -1,0 +1,11 @@
+# les trois filets des publications, sous Word et PowerPoint
+poser_filets <- function(tab) {
+  trait <- officer::fp_border(color = "black", width = 1.5)  # (1)
+  tab |>
+    font(fontname = "Calibri", part = "all") |>        # (2)
+    bold(part = "header") |>
+    border_remove() |>                                 # (3)
+    hline_top(border = trait, part = "header") |>
+    hline_bottom(border = trait, part = "header") |>
+    hline_bottom(border = trait, part = "body")
+}

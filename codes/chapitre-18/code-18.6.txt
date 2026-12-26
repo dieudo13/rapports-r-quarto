@@ -1,0 +1,5 @@
+# une seule fois par ordinateur
+install.packages("renv")
+
+# une seule fois par projet : créer le carnet
+renv::init()

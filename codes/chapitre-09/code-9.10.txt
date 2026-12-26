@@ -1,0 +1,13 @@
+```{r}
+#| label: fig-duo
+#| fig-cap: "Cas selon la semaine et selon l'âge"
+#| fig-subcap:
+#|   - "Par semaine"
+#|   - "Par classe d'âge"
+#| layout-ncol: 2
+#| fig-width: 3
+#| fig-asp: 0.75
+# deux graphiques dans le même bloc
+courbe
+par_age
+```

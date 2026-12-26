@@ -1,0 +1,18 @@
+# --- 3. Adapter un tableau au format de sortie ----------------
+tableau <- function(x, note = NULL) {                  # (1)
+  if (knitr::pandoc_to(c("docx", "pptx"))) {           # (2)
+    tableau_office(x, note)                            # (3)
+  } else {
+    tab <- gt(x)                                       # (4)
+    # la note, si elle existe, sous le tableau
+    if (!is.null(note)) tab <- tab_source_note(tab, note)
+    tab |>
+      # nombres à virgule : une décimale, écrite à la française (5)
+      fmt_number(where(is.double), decimals = 1, dec_mark = ",") |>
+      # case sans valeur : un tiret
+      sub_missing(missing_text = "–") |>
+      # première colonne à gauche, même avec des nombres
+      cols_align("left", columns = 1) |>               # (6)
+      style_tableau()                                  # (7)
+  }
+}
