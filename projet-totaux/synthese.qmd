@@ -1,0 +1,42 @@
+---
+title: "Synthèse par hôpital"
+format:
+  html:
+    theme: flatly
+    toc: true
+    embed-resources: true
+  docx:
+    reference-doc: modele.docx
+    toc: true
+bibliography: references.bib
+csl: vancouver.csl
+params:
+  hopital: "Tous les hôpitaux"
+  date_rapport: ""
+---
+
+```{r}
+#| label: preparation
+#| include: false
+source(here::here("R", "preparation.R"))
+source(here::here("R", "indicateurs.R"))
+```
+
+**`r semaine_txt`.** Chiffres provisoires : des cas de la
+dernière semaine restent à déclarer.
+
+```{r}
+#| label: sections
+#| output: asis
+# une section par hôpital, du plus touché au moins touché
+for (h in tab_hopital$Hôpital) {
+  texte <- knitr::knit_child("_section_hopital.qmd",
+                             envir = environment(),
+                             quiet = TRUE)
+  cat(texte, sep = "\n")
+}
+```
+
+{{< include _methode.qmd >}}
+
+## Références

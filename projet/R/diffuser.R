@@ -20,8 +20,10 @@ ecrire_courriel <- function(ind, cible) {              # (1)
     body = blastula::md(paste0(                        # (3)
       "Bonjour,\n\n",                                  # (4)
       ind$semaine_txt, " :\n\n",
-      "- **", ind$cas_txt, "** et **", ind$deces_txt, "** ;\n",  # (5)
-      "- évolution des cas : ", ind$tendance, ".\n\n",
+      "- **", ind$cas_txt, "** : ", ind$tendance, " ;\n",  # (5)
+      "- décès de la semaine, tous malades confondus : **",
+      ind$deces_txt, "** ;\n",
+      "- hôpitaux sans cas cette semaine : ", ind$muets_txt, ".\n\n",
       "Chiffres provisoires : des cas de la dernière semaine ",  # (6)
       "restent à déclarer.\n\n",
       "Les documents sont dans le dossier partagé :\n\n",

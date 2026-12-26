@@ -1,0 +1,7 @@
+# données et documents : jamais dans Git
+data/
+livraisons/
+partage/
+_sorties/
+.quarto/
+*.log

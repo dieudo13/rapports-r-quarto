@@ -31,8 +31,9 @@ theme_update(
 ## Messages clés
 
 - `r semaine_txt`
-- **`r cas_txt`** et **`r deces_txt`**
-- Évolution des cas : `r tendance`
+- **`r cas_txt`** : `r tendance`
+- Décès, tous malades confondus : **`r deces_txt`**
+- Chiffres provisoires : des cas restent à déclarer
 
 ## La courbe commentée
 

@@ -1,0 +1,13 @@
+# parametres.yml : les réglages de l'équipe, remplis une fois
+debut_semaine: lundi         # premier jour de la semaine
+date_simulee: 2014-09-01     # pour s'entraîner ; à effacer ensuite
+seuil_alerte: 100            # nombre de cas par semaine
+jour_rapport: lundi          # jour de production
+heure_rapport: "07:00"       # heure de départ
+partage: "partage"           # plus tard : //serveur/surveillance
+expediteur: surveillance@structure.org
+destinataires:
+  - equipe@structure.org
+responsable: analyste@structure.org   # prévenu en cas d'échec
+envoi_reel: false            # true : les courriels partent
+accepter_zero: false         # true : une semaine sans cas est normale

@@ -1,0 +1,5 @@
+## Méthode
+
+Les données sont des totaux envoyés par chaque hôpital, une ligne
+par semaine. Un hôpital sans ligne n'a rien envoyé : ce n'est pas
+un zéro. Les calculs ont été faits avec R [@r2026].

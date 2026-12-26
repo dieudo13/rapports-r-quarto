@@ -20,7 +20,7 @@ semaine_txt <- paste("Semaine du", format(periode$debut, "%d/%m"),
 # la même évolution, en chiffres : +15,8 %
 evol_txt  <- if (n_prec == 0) "sans objet" else        # (4)
   scales::percent(n_cas / n_prec - 1, accuracy = 0.1,  # (5)
-                  decimal.mark = ",", suffix = " %",
+                  decimal.mark = ",", suffix = "\u00a0%",
                   style_positive = "plus")             # (6)
 
 # --- 3. Préparer les tableaux ---------------------------------
@@ -56,3 +56,8 @@ dessiner_courbe <- function(d) {                       # (3)
 }
 
 courbe <- dessiner_courbe(donnees)                     # (7)
+
+# --- 5. Repérer les hôpitaux sans cas cette semaine -----------
+muets <- setdiff(donnees$hopital, sem_courante$hopital)
+muets_txt <- if (length(muets) == 0) "aucun" else
+  paste(muets, collapse = ", ")

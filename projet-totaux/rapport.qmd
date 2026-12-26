@@ -1,0 +1,99 @@
+---
+title: "Rapport hebdomadaire de surveillance"
+subtitle: "`r params$hopital`"
+format:
+  html:
+    theme: flatly
+    toc: true
+    number-sections: true
+    embed-resources: true
+    fig-format: svg
+  docx:
+    reference-doc: modele.docx
+    toc: true
+    number-sections: true
+    fig-dpi: 300
+  typst:
+    papersize: a4
+    citeproc: true
+    toc: true
+    number-sections: true
+fig-width: 6
+fig-asp: 0.618
+crossref:
+  tbl-title: "Tableau"
+  tbl-prefix: "Tableau"
+bibliography: references.bib
+csl: vancouver.csl
+params:
+  hopital: "Tous les hôpitaux"
+  date_rapport: ""
+---
+
+::: {.content-visible when-format="html"}
+![](logo.png){width=90 fig-align="right" fig-alt="Logo du service"}
+:::
+
+```{r}
+#| label: preparation
+#| include: false
+source(here::here("R", "preparation.R"))
+source(here::here("R", "indicateurs.R"))
+```
+
+**`r params$hopital`.** `r semaine_txt`.
+
+## Messages clés
+
+```{r}
+#| label: alerte
+#| output: asis
+seuil_alerte <- reglages$seuil_alerte
+ensemble     <- params$hopital == "Tous les hôpitaux"
+
+if (ensemble && n_cas > seuil_alerte) {
+  writeLines(c(
+    "::: {.callout-important}",
+    paste("## Alerte : seuil de", seuil_alerte,
+          "cas dépassé"),
+    paste(cas_txt, "cette semaine."),
+    ":::"
+  ))
+}
+```
+
+- **`r cas_txt`** dans la semaine : `r tendance`.
+- Décès de la semaine, tous malades confondus : **`r deces_txt`**.
+- Total depuis avril 2014 : `r accorder(n_total, "cas")`.
+
+Chiffres provisoires : des cas de la dernière semaine restent
+à déclarer. Hôpitaux sans données cette semaine : `r muets_txt`.
+
+## Situation par hôpital
+
+Le @tbl-hopital présente les cas par hôpital.
+
+```{r}
+#| label: tbl-hopital
+#| tbl-cap: "Cas et décès par hôpital"
+tableau(tab_hopital)
+```
+
+## Évolution dans le temps
+
+La @fig-courbe montre les cas par semaine.
+
+```{r}
+#| label: fig-courbe
+#| fig-cap: "Cas par semaine"
+#| fig-alt: "Nombre de cas par semaine"
+#| fig-align: center
+#| fig-asp: 0.5
+afficher(courbe)
+```
+
+{{< pagebreak >}}
+
+{{< include _methode.qmd >}}
+
+## Références

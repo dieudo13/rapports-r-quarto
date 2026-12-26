@@ -1,0 +1,64 @@
+---
+title: "Situation épidémiologique"
+author: "Équipe de surveillance"
+lang: fr
+format:
+  pptx:
+    reference-doc: modele.pptx
+execute:
+  echo: false                     # jamais de code à l'écran
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: preparation
+#| include: false
+# charger les données préparées et le style
+source(here::here("R", "preparation.R"))
+```
+
+## Messages clés
+
+- Semaine du `r format(derniere_sem, "%d/%m/%Y")`
+- `r nrow(sem_courante)` nouveaux cas
+- `r nrow(donnees)` cas depuis avril 2014
+
+## Courbe épidémique
+
+```{r}
+#| label: courbe
+#| fig-width: 10
+#| fig-height: 5
+# une barre par semaine, sur toute la largeur
+donnees |>
+  count(semaine) |>
+  ggplot(aes(semaine, n)) +
+  geom_col(width = 7, just = 0, fill = "#2C7FB8",
+           colour = "black", linewidth = 0.2) +
+  # barres posées sur l'axe
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "Semaine de début des symptômes",
+       y = "Nombre de cas")
+```
+
+::: {.notes}
+Commenter l'évolution des dernières semaines.
+:::
+
+## Cas par hôpital
+
+```{r}
+#| label: hopitaux
+# compter, trier, puis mettre en page
+donnees |>
+  count(hopital, name = "Cas") |>
+  arrange(desc(Cas)) |>
+  gt() |>
+  cols_label(hopital = "Hôpital") |>
+  style_tableau() |>
+  # aligner les nombres et leur titre à droite
+  tab_style(style = cell_text(align = "right"),
+            locations = list(cells_column_labels(Cas),
+                             cells_body(Cas)))
+```

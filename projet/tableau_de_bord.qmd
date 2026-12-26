@@ -33,6 +33,8 @@ crosstalk::filter_checkbox("hopital", "Hôpital",
 
 **`r params$hopital`.** `r semaine_txt`.
 
+Chiffres provisoires : des cas restent à déclarer.
+
 Le filtre agit sur la carte et sur le tableau.
 
 ## Column

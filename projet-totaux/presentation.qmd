@@ -1,0 +1,66 @@
+---
+title: "Situation épidémiologique"
+subtitle: "`r params$hopital`"
+format:
+  pptx:
+    reference-doc: modele.pptx
+    fig-dpi: 300                 # des graphiques nets
+  revealjs:                      # les mêmes diapositives, en page web
+    embed-resources: true
+    slide-number: true
+params:
+  hopital: "Tous les hôpitaux"   # ou le nom d'un hôpital
+  date_rapport: ""               # vide : R choisit la date
+---
+
+```{r}
+#| label: preparation
+#| include: false
+source(here::here("R", "preparation.R"))
+source(here::here("R", "indicateurs.R"))
+
+# des lettres plus grandes, lisibles du fond de la salle
+theme_update(
+  text = element_text(size = 24),
+  axis.text.x = element_text(margin = margin(t = 8))
+)
+```
+
+# La semaine en bref
+
+## Messages clés
+
+- `r semaine_txt`
+- **`r cas_txt`** : `r tendance`
+- Décès, tous malades confondus : **`r deces_txt`**
+- Chiffres provisoires : des cas restent à déclarer
+
+## La courbe commentée
+
+:::: {.columns}
+::: {.column width="35%"}
+- Évolution : `r tendance`
+- `r cas_txt` cette semaine
+:::
+::: {.column width="65%"}
+```{r}
+#| label: courbe
+#| fig-width: 7
+#| fig-height: 5
+afficher(courbe)
+```
+:::
+::::
+
+::: {.notes}
+- Rappeler que les derniers jours sont incomplets.
+- Annoncer le total : `r cas_txt` cette semaine.
+:::
+
+## Cas par hôpital
+
+```{r}
+#| label: hopitaux
+tableau(tab_hopital)
+```
+

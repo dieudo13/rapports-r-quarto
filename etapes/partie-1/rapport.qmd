@@ -1,0 +1,202 @@
+---
+# 1. La carte d'identité du rapport
+title: "Rapport hebdomadaire de surveillance"
+author: "Équipe de surveillance"
+date: today
+date-format: "D MMMM YYYY"
+lang: fr
+
+# 2. Les formats à produire
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+    fig-format: svg          # images nettes à l'écran
+  docx:
+    reference-doc: modele.docx
+    toc: true
+    number-sections: true
+    fig-dpi: 300             # qualité d'impression
+
+# 3. Le comportement des blocs de code
+execute:
+  echo: false
+  warning: false
+  message: false
+
+# 4. Les figures et les tableaux
+fig-width: 6                 # 6 au lieu de 7
+fig-asp: 0.618               # remplace fig-height
+fig-align: center            # figures au centre
+crossref:
+  tbl-title: "Tableau"
+  tbl-prefix: "Tableau"
+---
+
+```{r}
+#| label: preparation
+#| include: false
+# exécuter le script qui prépare les données
+source(here::here("R", "preparation.R"))
+```
+
+```{r}
+#| label: indicateurs
+#| include: false
+# 1. compter : semaine décrite, semaine d'avant, décès
+n_cas   <- nrow(sem_courante)                          # (1)
+n_prec  <- sum(donnees$semaine == derniere_sem - 7)
+n_deces <- sum(donnees$issue == "Décès" &
+               donnees$date_issue >= derniere_sem,
+               na.rm = TRUE)
+
+# 2. écrire la tendance, sans diviser par zéro
+tendance <- if (n_cas == 0 && n_prec == 0) {           # (2)
+  "aucun cas depuis deux semaines"
+} else if (n_prec == 0) {
+  "une reprise ou un début"
+} else {
+  evol <- (n_cas - n_prec) / n_prec                    # (3)
+  # moins de 5 % d'écart : la situation est stable (4)
+  if (abs(evol) < 0.05) {
+    "une situation stable"
+  } else {
+    paste(if (evol > 0) "une hausse" else "une baisse", "de",  # (5)
+          scales::percent(abs(evol), accuracy = 0.1,   # (6)
+                          decimal.mark = ",",
+                          suffix = "\u00a0%"))         # (7)
+  }
+}
+
+# 3. accorder les mots au singulier ou au pluriel
+cas_txt   <- paste(n_cas, if (n_cas <= 1) "nouveau cas" else  # (8)
+                   "nouveaux cas")
+deces_txt <- paste(n_deces, "décès")
+```
+
+## Messages clés
+
+- Semaine du `r format(derniere_sem, "%d/%m/%Y")` :
+  **`r cas_txt`**, `r tendance`.
+- Décès de la semaine, tous malades confondus :
+  **`r deces_txt`**.
+- Total depuis avril 2014 :
+  `r format(nrow(donnees), big.mark = "\u00a0")` cas.
+
+## Situation par hôpital
+
+Le @tbl-hopital présente les cas par hôpital.
+
+```{r}
+#| label: tbl-hopital
+#| tbl-cap: "Cas, décès et létalité par hôpital"
+# calculer une ligne par hôpital
+donnees |>
+  group_by(hopital) |>
+  summarise(
+    Cas   = n(),
+    Décès = sum(issue == "Décès", na.rm = TRUE),
+    `Issues connues` = sum(!is.na(issue)),
+    `Létalité (%)` = 100 * Décès / `Issues connues`
+  ) |>
+  arrange(desc(Cas)) |>
+  # mettre le résultat en page
+  gt() |>
+  cols_label(hopital = "Hôpital") |>
+  fmt_number(`Létalité (%)`, decimals = 1, dec_mark = ",") |>
+  tab_source_note(
+    "Létalité : décès rapportés aux issues connues.") |>
+  style_tableau()
+```
+
+## Évolution dans le temps
+
+La @fig-courbe montre les cas par semaine.
+
+```{r}
+#| label: fig-courbe
+#| fig-cap: "Cas par semaine de début des symptômes"
+#| fig-alt: "Nombre de cas par semaine"
+#| fig-asp: 0.5
+# une graduation toutes les quatre semaines
+reperes <- seq(min(donnees$semaine), max(donnees$semaine),  # (1)
+               by = "4 weeks")
+
+courbe <- donnees |>                                   # (2)
+  # compter les cas de chaque semaine
+  count(semaine) |>                                    # (3)
+  ggplot(aes(semaine, n)) +
+  # une barre couvre sept jours, à partir du lundi
+  geom_col(width = 7, just = 0, fill = "#2C7FB8",      # (4)
+           colour = "black", linewidth = 0.2) +
+  # dates écrites jour/mois
+  scale_x_date(breaks = reperes, date_labels = "%d/%m") +  # (5)
+  # barres posées sur l'axe
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +  # (6)
+  labs(x = "Semaine de début des symptômes",           # (7)
+       y = "Nombre de cas")
+# afficher la figure (8)
+courbe
+```
+
+```{r}
+#| label: fig-pyramide
+#| fig-cap: "Cas par classe d'âge et par sexe"
+#| fig-alt: "Cas par classe d'âge, hommes à gauche, femmes à droite"
+pyramide_donnees <- donnees |>
+  # compter les cas par classe d'âge et par sexe
+  count(classe_age, sexe) |>
+  # hommes à gauche : leur nombre devient négatif
+  mutate(n_signe = if_else(sexe == "M", -n, n))
+
+ggplot(pyramide_donnees,
+       aes(n_signe, classe_age, fill = sexe)) +        # (1)
+  # barres au contour noir et fin
+  geom_col(width = 0.9, colour = "black",
+           linewidth = 0.3) +
+  # axe central, entre les hommes et les femmes
+  geom_vline(xintercept = 0) +                         # (2)
+  # écrire 100, et non -100
+  scale_x_continuous(labels = abs) +                   # (3)
+  # une couleur et un mot pour chaque sexe
+  scale_fill_manual(                                   # (4)
+    values = c(F = "#2C7FB8", M = "#A6CEE3"),
+    labels = c(F = "Femmes", M = "Hommes")) +
+  labs(x = "Nombre de cas", y = "Classe d'âge (années)",
+       fill = NULL)
+```
+
+Cas de sexe inconnu, absents de la pyramide :
+`r sum(is.na(donnees$sexe))`.
+
+## Description des malades
+
+```{r}
+#| label: tbl-caracteristiques
+#| tbl-cap: "Caractéristiques des cas"
+donnees |>
+  # choisir les colonnes à décrire
+  select(age, classe_age, sexe, issue) |>              # (1)
+  # calculer médianes, effectifs et pourcentages
+  tbl_summary(                                         # (2)
+    # une espace avant le signe %, à la française
+    statistic = all_categorical() ~ "{n} ({p} %)",     # (3)
+    # effectif entier, pourcentage à une décimale
+    digits = all_categorical() ~ c(0, 1),              # (4)
+    missing_text = "Non renseigné",                    # (5)
+    label = list(age ~ "Âge (années)",                 # (6)
+                 classe_age ~ "Classe d'âge",
+                 sexe ~ "Sexe",
+                 issue ~ "Issue")
+  ) |>
+  # mettre les noms des variables en gras
+  bold_labels() |>
+  # écrire la note du bas du tableau
+  modify_footnote_header(                              # (7)
+    "Médiane (Q1 – Q3) ; n (%)",
+    columns = all_stat_cols()) |>
+  # passer à gt, puis appliquer notre style
+  as_gt() |>                                           # (8)
+  style_tableau()
+```

@@ -3,7 +3,7 @@ library(flextable)   # tableaux pour Word et PowerPoint
 
 # --- 1. Accorder un nom avec son nombre -----------------------
 accorder <- function(n, singulier, pluriel = singulier) {
-  nombre <- format(n, big.mark = " ")   # 5829 devient 5 829
+  nombre <- format(n, big.mark = "\u00a0")  # 5829 devient 5 829
   if (n <= 1) paste(nombre, singulier) else paste(nombre, pluriel)
 }
 
@@ -17,7 +17,8 @@ decrire_tendance <- function(n, n_prec, seuil = 0.05) {  # (1)
   if (abs(evol) < seuil) return("une situation stable")  # (4)
   sens <- if (evol > 0) "une hausse de" else "une baisse de"  # (5)
   paste(sens, scales::percent(abs(evol), accuracy = 0.1,  # (6)
-                              decimal.mark = ",", suffix = " %"))
+                              decimal.mark = ",",
+                              suffix = "\u00a0%"))
 }
 
 # --- 3. Adapter un tableau au format de sortie ----------------

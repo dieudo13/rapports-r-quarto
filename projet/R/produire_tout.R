@@ -56,17 +56,25 @@ produire_tout <- function(date_rapport) {
   dir.create(dossier, recursive = TRUE, showWarnings = FALSE)
 
   hopitaux  <- sort(unique(charger(date_rapport)$donnees$hopital))  # (2)
-  documents <- lister_documents(hopitaux)              # (3)
+  # deux noms trop proches donneraient un seul fichier (3)
+  if (anyDuplicated(nom_court(hopitaux))) {
+    stop("Deux hôpitaux ont le même nom de fichier")
+  }
+  documents <- lister_documents(hopitaux)              # (4)
 
-  # safely() note l'erreur au lieu de tout arrêter (4)
+  # safely() note l'erreur au lieu de tout arrêter (5)
   essais <- pmap(documents, safely(rendre),
                  date_rapport = date_rapport, dossier = dossier)
 
   # le bilan : une ligne par document
   bilan <- documents |>
-    mutate(reussi = map_lgl(essais, \(e) is.null(e$error)))  # (5)
-  write_csv(bilan, file.path(dossier, "bilan.csv"))    # (6)
-  message(sum(bilan$reussi), " documents produits, ",  # (7)
+    mutate(
+      reussi = map_lgl(essais, \(e) is.null(e$error)),  # (6)
+      # la cause de chaque échec, ou une case vide (7)
+      erreur = map_chr(essais, \(e)
+        if (is.null(e$error)) "" else conditionMessage(e$error)))
+  write_csv(bilan, file.path(dossier, "bilan.csv"))    # (8)
+  message(sum(bilan$reussi), " documents produits, ",  # (9)
           sum(!bilan$reussi), " échec(s)")
   bilan
 }

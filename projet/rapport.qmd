@@ -56,18 +56,18 @@ if (ensemble && n_cas > seuil_alerte) {
     "::: {.callout-important}",
     paste("## Alerte : seuil de", seuil_alerte,
           "cas dépassé"),
-    paste(cas_txt, "et", deces_txt, "cette semaine."),
+    paste(cas_txt, "cette semaine."),
     ":::"
   ))
 }
 ```
 
-- **`r cas_txt`** et **`r deces_txt`**.
-- Évolution des cas, d'une semaine à l'autre : `r tendance`.
+- **`r cas_txt`** dans la semaine : `r tendance`.
+- Décès de la semaine, tous malades confondus : **`r deces_txt`**.
 - Total depuis avril 2014 : `r accorder(nrow(donnees), "cas")`.
 
 Chiffres provisoires : des cas de la dernière semaine restent
-à déclarer.
+à déclarer. Hôpitaux sans cas cette semaine : `r muets_txt`.
 
 ## Situation par hôpital
 
@@ -115,6 +115,9 @@ donnees |>
   labs(x = "Nombre de cas", y = "Classe d'âge (années)",
        fill = NULL)
 ```
+
+Cas de sexe inconnu, absents de la pyramide :
+`r sum(is.na(donnees$sexe))`.
 
 :::
 

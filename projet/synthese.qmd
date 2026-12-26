@@ -22,7 +22,8 @@ source(here::here("R", "preparation.R"))
 source(here::here("R", "indicateurs.R"))
 ```
 
-**`r semaine_txt`.**
+**`r semaine_txt`.** Chiffres provisoires : des cas de la
+dernière semaine restent à déclarer.
 
 ```{r}
 #| label: sections
