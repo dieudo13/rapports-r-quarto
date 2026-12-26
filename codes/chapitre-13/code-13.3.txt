@@ -10,6 +10,7 @@ La @fig-courbe montre les cas par semaine.
 
 ### Par âge et par sexe
 
-(déplacer ici le bloc fig-pyramide)
+(déplacer ici le bloc fig-pyramide, puis la phrase
+« Cas de sexe inconnu », placée dessous)
 
 :::

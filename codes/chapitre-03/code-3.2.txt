@@ -13,6 +13,7 @@ format:
     toc: true                # table des matières
     number-sections: true    # sections numérotées
     embed-resources: true    # un seul fichier à envoyer
+    format-links: false      # pas de lien vers les autres formats
   docx:
     toc: true
     number-sections: true

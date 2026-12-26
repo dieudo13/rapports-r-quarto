@@ -13,6 +13,7 @@ format:
     toc: true
     number-sections: true
     embed-resources: true
+    format-links: false
     fig-format: svg          # nouveau : images nettes à l'écran
   docx:
     toc: true

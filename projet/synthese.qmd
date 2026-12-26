@@ -5,6 +5,7 @@ format:
     theme: flatly
     toc: true
     embed-resources: true
+    format-links: false
   docx:
     reference-doc: modele.docx
     toc: true
