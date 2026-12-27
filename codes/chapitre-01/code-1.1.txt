@@ -5,5 +5,5 @@ install.packages(c(
   "gt",           # mettre un tableau en page
   "gtsummary",    # décrire une population
   "scales",       # mettre en forme les nombres
-  "rmarkdown"     # relier R à Quarto
+  "rmarkdown"     # demandé par Quarto pour exécuter le code R
 ))
